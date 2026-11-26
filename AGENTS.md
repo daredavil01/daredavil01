@@ -48,6 +48,7 @@ tools/                            Authoring + QA only — the site never needs i
   props/                          kits.json + build-props.mjs (Kenney kits → GLB)
   capture.mjs                     Renders illustrations/ and renders/
   qa.mjs                          Playwright QA: links, console, registry, screenshots
+  ku-comic.mjs                    Renders khadakwasla-ultra/comic/ PNGs + webp
   lib/                            Shared Playwright + static-server helpers
   films/portfolio-in-a-day/       Remotion source of the Portfolio in a Day
                                    "Before we begin" film (timeline, narration,
@@ -180,6 +181,16 @@ developer-infographic/
 digital-wellbeing/                "The Wanderer's Digital Escape" browser game
   index.html                      Game entry point
   three-orb-prototype.html        Three.js self-orb prototype
+khadakwasla-ultra/                "Fifty-Five": the Khadakwasla Ultra 55 km as a
+                                   playable ink story (stop: run)
+  index.html                      Scroll story: dominoes, training choice, pack
+                                   the bag, the 3D race, walk km 48 → 55, photos
+  runner.js                       The posable ink runner (race-day kit) → SVG/canvas
+  comic.js                        The five comic panels as SVG strings
+  story.js race3d.js              2D interactions; the three.js course (scroll =
+                                   race clock, map is a sketch, not GPS)
+  photos/ comic/                  Race-day photos (webp); comic PNGs + webp,
+                                   rendered by tools/ku-comic.mjs
 yung-data/                        Adivasi Survey Dashboard (Marathi/English)
   index.html                      Dashboard entry point
 ```

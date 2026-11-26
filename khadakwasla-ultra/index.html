@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fifty-Five · Khadakwasla Ultra</title>
+<meta name="description" content="The Khadakwasla Ultra 55 km, told as a playable ink story: 4:00 am in the dark to 12:07:04 at the finish arch, with a five-panel comic of the day.">
+<meta property="og:title" content="Fifty-Five — the Khadakwasla Ultra, one step at a time">
+<meta property="og:description" content="55 km, 8:07:04, 70,000+ steps. Scroll the clock from 4 am to noon around the Khadakwasla dam waters, walk the last 7 km yourself, and read the comic.">
+<meta property="og:image" content="https://daredavil01.github.io/daredavil01/khadakwasla-ultra/comic/05-finish.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/+esm" } }
+</script>
+<style>
+:root {
+  --paper: #f4ecda; --paper-2: #e6dcc4; --paper-3: #fbf6ea; --ink: #2b2620; --ink-soft: #5d544a; --rust: #c4642f;
+  --mint: #bfe8cf; --orange: #f2874e; --sky: #2d6fd3;
+  --night: #0f2a47; --night-2: #13365b; --pale: #dfe9f1; --night-rust: #e0864f;
+  --serif: 'Instrument Serif', Georgia, serif; --body: 'Newsreader', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace; --hand: 'Caveat', 'Comic Sans MS', cursive;
+  --gutter: clamp(16px, 4vw, 48px);
+  /* the race section rewrites these from the race clock */
+  --r-paper: var(--night); --r-ink: var(--pale); --r-rust: var(--night-rust); --r-card: rgba(15, 42, 71, 0.86);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 clamp(17px, 1.15vw + 11px, 20px)/1.6 var(--body); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: var(--rust); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase; }
+.kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust); margin: 0 0 12px; }
+.hand { font-family: var(--hand); font-weight: 700; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.02; margin: 0; }
+h2 { font-size: clamp(40px, 6vw, 84px); }
+h3 { font-size: clamp(26px, 3vw, 36px); }
+.wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+.prose { max-width: 640px; }
+.prose p { margin: 0 0 1em; }
+section { position: relative; }
+.chapter { padding: clamp(72px, 12vh, 140px) 0; }
+.chapter + .chapter { border-top: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+
+/* field notes: the live anecdotes, in the runner's own hand */
+.note { font-family: var(--hand); font-weight: 700; font-size: clamp(25px, 2.4vw, 32px); line-height: 1.15; color: var(--ink); margin: 1.2em 0; padding: 14px 20px 16px 22px; background: var(--paper-3); border: 2px solid var(--ink); border-radius: 4px 14px 6px 12px; box-shadow: 5px 6px 0 color-mix(in srgb, var(--ink) 18%, transparent); position: relative; transform: rotate(-0.8deg); max-width: 620px; }
+.note::before { content: attr(data-when); position: absolute; top: -12px; left: 16px; background: var(--rust); color: var(--paper-3); font: 500 11px/1 var(--mono); letter-spacing: 0.14em; padding: 5px 8px; border-radius: 3px; text-transform: uppercase; }
+.note:nth-of-type(even) { transform: rotate(0.7deg); }
+
+/* ---------- hero ---------- */
+.hero { min-height: 100svh; min-height: max(100svh, 680px); display: grid; align-items: end; padding: 0 0 clamp(36px, 7vh, 80px); overflow: hidden; background: linear-gradient(var(--paper-3), var(--paper)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__copy { position: relative; z-index: 1; }
+@media (max-width: 720px) {
+  .hero { display: block; padding-top: 58px; }
+  .hero canvas { position: relative; inset: auto; height: 40svh; min-height: 250px; margin-bottom: 8px; }
+}
+[hidden] { display: none !important; }
+.hero h1 { font-size: clamp(76px, 15vw, 220px); letter-spacing: -0.02em; }
+.hero h1 em { color: var(--rust); }
+.hero__sub { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3vw, 38px); margin: 4px 0 18px; max-width: 760px; }
+.hero__lede { max-width: 560px; margin: 0 0 22px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; padding: 0; list-style: none; }
+.stats li { display: grid; }
+.stats b { font: 400 clamp(28px, 3vw, 40px)/1 var(--serif); }
+.stats span { font: 500 11px/1.6 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper-3); color: var(--ink); text-decoration: none; font: 500 13px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn--rust { background: var(--rust); color: var(--paper-3); }
+.btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.sound { position: fixed; right: 16px; bottom: 16px; z-index: 40; font: 500 12px/1 var(--mono); letter-spacing: 0.1em; padding: 10px 14px; }
+.sound[aria-pressed="true"] { background: var(--ink); color: var(--paper-3); }
+.home-link { position: absolute; top: 16px; left: 16px; z-index: 30; }
+
+/* ---------- dominoes ---------- */
+.dominoes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 16px); margin: 40px 0 16px; perspective: 900px; padding-top: 24px; }
+.domino { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+.domino__tile { display: block; height: clamp(120px, 18vw, 220px); background: var(--paper-3); border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink); transform-origin: 100% 100%; transition: transform .45s cubic-bezier(.55,0,.8,.3); position: relative; display: grid; align-content: space-between; padding: 12px 10px; }
+.domino__tile::before, .domino__tile::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); justify-self: center; }
+.domino__tile::after { background: var(--rust); }
+.domino__n { font: 400 clamp(22px, 3vw, 40px)/1 var(--serif); text-align: center; }
+.domino.is-down .domino__tile { transform: rotate(24deg); }
+.domino:last-child.is-down .domino__tile { transform: scale(1.08); box-shadow: 0 0 0 6px color-mix(in srgb, var(--rust) 30%, transparent), 4px 4px 0 var(--ink); }
+.domino__cap { display: block; font-size: clamp(13px, 1.2vw, 16px); line-height: 1.3; margin-top: 12px; opacity: 0; transform: translateY(-6px); transition: opacity .4s .25s, transform .4s .25s; }
+.domino.is-down .domino__cap { opacity: 1; transform: none; }
+.domino:last-child .domino__tile { background: var(--rust); color: var(--paper-3); }
+.domino:last-child .domino__tile::before { background: var(--paper-3); }
+@media (max-width: 720px) {
+  .dominoes { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 26px; }
+  .domino__tile { height: 120px; }
+}
+.no-js .domino__cap, .domino__cap.static { opacity: 1; transform: none; }
+
+/* ---------- training ladder ---------- */
+.ladder { display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: clamp(6px, 1.5vw, 18px); height: 300px; margin: 36px 0 10px; border-bottom: 2.5px solid var(--ink); }
+.ladder__bar { position: relative; height: calc(var(--km) / 36 * 100%); background: repeating-linear-gradient(-35deg, var(--paper-3) 0 7px, color-mix(in srgb, var(--ink) 30%, var(--paper-3)) 7px 8.5px); border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 6px 6px 0 0; transform-origin: bottom; transform: scaleY(var(--grow, 1)); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+.ladder__bar span { position: absolute; top: -34px; left: 0; right: 0; text-align: center; font: 400 26px/1 var(--serif); }
+.ladder__bar--bad { background: repeating-linear-gradient(-35deg, #fbe3d4 0 7px, var(--rust) 7px 9px); }
+.ladder__bar--bad::after { content: '21 km: acidity'; position: absolute; bottom: calc(21 / 31 * 100%); left: 50%; translate: -50% 0; white-space: nowrap; font: 700 18px/1 var(--hand); background: var(--paper-3); padding: 2px 6px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.ladder__x { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(6px, 1.5vw, 18px); font: 500 11px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
+.choice { margin-top: 44px; padding: clamp(20px, 3vw, 32px); border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper-3); box-shadow: 6px 6px 0 var(--ink); max-width: 760px; }
+.choice__q { font: 400 clamp(26px, 3vw, 36px)/1.1 var(--serif); margin: 0 0 16px; }
+.choice__opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice__out { margin: 18px 0 0; min-height: 1.6em; }
+.choice__out[hidden] { display: none; }
+
+/* ---------- race week ---------- */
+.blockers { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 28px; padding: 0; list-style: none; }
+.blockers li { padding: 7px 12px; border: 2px dashed var(--ink); border-radius: 8px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.pack { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(18px, 4vw, 48px); align-items: center; margin-top: 28px; }
+.pack__items { display: flex; flex-wrap: wrap; gap: 10px; }
+.pack__item { padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper-3); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); font: 500 14px/1 var(--mono); transition: opacity .3s, transform .3s; }
+.pack__item.is-packed { opacity: 0.25; transform: scale(.9); pointer-events: none; text-decoration: line-through; }
+.pack__bag { position: relative; aspect-ratio: 1.1; max-width: 300px; justify-self: center; width: 100%; }
+.pack__bag svg { width: 100%; height: 100%; overflow: visible; }
+.pack__count { font: 500 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-top: 12px; }
+.sleep { margin: 36px 0 0; max-width: 640px; }
+.sleep__bar { height: 26px; border: 2.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), color-mix(in srgb, var(--ink) 25%, transparent) calc(12.5% - 2px) 12.5%); }
+.sleep__fill { height: 100%; width: calc(2.5 / 8 * 100%); background: var(--night-2); }
+.sleep__lbl { display: flex; justify-content: space-between; font: 500 11px/2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.timeline { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; border-left: 2.5px solid var(--ink); max-width: 640px; }
+.timeline li { position: relative; padding: 0 0 18px 22px; }
+.timeline li::before { content: ''; position: absolute; left: -8px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 2.5px solid var(--ink); }
+.timeline li:last-child::before { background: var(--rust); }
+.timeline time { font: 500 13px/1 var(--mono); letter-spacing: .12em; color: var(--rust); display: block; margin-bottom: 4px; }
+@media (max-width: 720px) { .pack { grid-template-columns: 1fr; } }
+
+/* ---------- the race (3D) ---------- */
+.race { background: var(--night); color: var(--pale); }
+.race__intro { padding: clamp(72px, 12vh, 140px) 0 40px; }
+.race__intro .kicker { color: var(--night-rust); }
+.race__stage { position: relative; }
+.race__beats { list-style: none; margin: 0; padding: 0 var(--gutter) 60px; display: grid; gap: 22px; max-width: 720px; }
+.beat { background: var(--r-card); border: 2px solid var(--r-ink); color: var(--r-ink); border-radius: 12px; padding: 18px 22px 20px; }
+.beat .kicker { color: var(--r-rust); margin-bottom: 8px; }
+.beat h3 { margin-bottom: 8px; }
+.beat p { margin: 0 0 .6em; }
+.beat q, .beat .q { font-family: var(--hand); font-weight: 700; font-size: 1.32em; line-height: 1.15; display: block; quotes: none; margin-top: 8px; color: var(--r-ink); }
+.beat .q::before { content: '“'; } .beat .q::after { content: '”'; }
+.hud, .race__canvas, .profile { display: none; }
+/* island-mode-like enhancement when WebGL is up */
+.race.is-3d .race__stage { height: 1250vh; }
+.race.is-3d .race__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.race.is-3d .race__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.race.is-3d .race__beats { position: absolute; inset: 0; padding: 0; max-width: none; pointer-events: none; }
+.race.is-3d .beat { position: absolute; left: var(--gutter); bottom: clamp(90px, 16vh, 160px); width: min(470px, calc(100% - 2 * var(--gutter))); opacity: 0; transform: translateY(18px); transition: opacity .45s, transform .45s; backdrop-filter: blur(3px); pointer-events: auto; }
+.race.is-3d .beat.is-on { opacity: 1; transform: none; }
+.race.is-3d .hud { display: flex; position: absolute; top: 14px; right: 14px; left: auto; gap: 18px; flex-wrap: wrap; justify-content: flex-end; padding: 10px 14px; border: 2px solid var(--r-ink); border-radius: 12px; background: var(--r-card); color: var(--r-ink); z-index: 3; max-width: calc(100% - 120px); }
+.hud div { display: grid; text-align: right; }
+.hud b { font: 400 clamp(22px, 2.4vw, 32px)/1 var(--serif); font-variant-numeric: tabular-nums; }
+.hud span { font: 500 10px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.race.is-3d .profile { display: block; position: absolute; right: 14px; bottom: 66px; width: min(360px, 46vw); padding: 8px 10px 4px; border: 2px solid var(--r-ink); border-radius: 12px; background: var(--r-card); color: var(--r-ink); z-index: 3; }
+.profile svg { width: 100%; height: 70px; display: block; overflow: visible; }
+.profile p { margin: 0; font: 500 10px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.race__done { padding: 40px 0 clamp(72px, 12vh, 120px); }
+@media (max-width: 720px) {
+  .race.is-3d .beat { bottom: 150px; font-size: 16px; padding: 14px 16px 16px; }
+  .race.is-3d .beat h3 { font-size: 24px; }
+  .race.is-3d .hud { left: 12px; right: 12px; max-width: none; justify-content: space-between; gap: 8px; top: 60px; }
+  .race.is-3d .profile { left: 12px; right: 12px; width: auto; bottom: 64px; }
+  .profile svg { height: 46px; }
+}
+
+/* ---------- the wall (play the last 7 km) ---------- */
+.wall { background: #f8e3bb; }
+.wall__game { position: relative; margin-top: 30px; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; background: #f8deb0; box-shadow: 8px 8px 0 var(--ink); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.wall__game canvas { width: 100%; height: clamp(320px, 52vh, 520px); display: block; }
+.wall__hud { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
+.wall__hud b { font: 400 clamp(26px, 3.4vw, 44px)/1 var(--serif); font-variant-numeric: tabular-nums; }
+.wall__hud span { display: block; font: 500 10px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.wall__thought { position: absolute; left: 50%; top: 22%; translate: -50% 0; width: min(520px, 86%); text-align: center; font: 700 clamp(24px, 3vw, 36px)/1.1 var(--hand); color: var(--ink); background: #fffdf6; border: 2.5px solid var(--ink); border-radius: 40px; padding: 14px 20px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.wall__thought.is-on { opacity: 1; }
+.wall__thought.is-stop { background: var(--rust); color: #fffdf6; }
+.wall__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.walk-btn { font-size: 15px; padding: 16px 26px; }
+.walk-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper-3); }
+.wall__help { font-size: 15px; color: var(--ink-soft); margin: 0; }
+
+/* ---------- finish + photos ---------- */
+.finish { background: var(--paper); text-align: left; }
+.finish__time { font: 400 clamp(90px, 20vw, 280px)/0.9 var(--serif); letter-spacing: -0.03em; margin: 10px 0 6px; font-variant-numeric: tabular-nums; }
+.finish__time small { font-size: 0.2em; line-height: 1.15; letter-spacing: 0; color: var(--rust); display: block; font-style: italic; margin-top: 12px; max-width: 18em; }
+.finish .prose { margin-top: 48px; }
+.reel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 30%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 26px 0 30px; margin-top: 30px; background: var(--ink); border-radius: 6px; padding-inline: 22px; position: relative; }
+.reel::before, .reel::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; background: radial-gradient(circle at 10px 7px, var(--paper) 4px, transparent 4.5px) 0 0 / 24px 14px repeat-x; }
+.reel::before { top: 6px; } .reel::after { bottom: 6px; }
+.reel figure { margin: 0; scroll-snap-align: start; color: var(--paper-3); }
+.reel img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+.reel figcaption { font: 700 21px/1.2 var(--hand); margin-top: 8px; }
+@media (max-width: 720px) { .reel { grid-auto-columns: 78%; } }
+
+/* ---------- comic ---------- */
+.comic { background: var(--paper-2); }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 34px 0 18px; }
+.strip figure { margin: 0; }
+.strip .panel { display: block; width: 100%; aspect-ratio: 1; background: var(--paper); border-radius: 4px; overflow: hidden; cursor: zoom-in; border: 0; padding: 0; transition: transform .2s; }
+.strip .panel:hover { transform: translateY(-3px) rotate(-.4deg); }
+.strip .panel svg, .strip .panel img { width: 100%; height: 100%; display: block; }
+.strip figcaption { font: 500 11px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; display: flex; justify-content: space-between; gap: 6px; }
+.strip figcaption a { color: var(--ink-soft); }
+@media (max-width: 900px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .strip figure:last-child { grid-column: 1 / -1; } }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 92svh); width: 800px; }
+.lightbox::backdrop { background: rgba(20, 16, 12, .82); }
+.lightbox__inner { position: relative; }
+.lightbox__inner svg, .lightbox__inner img { width: 100%; height: auto; display: block; }
+.lightbox__nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.cta-card { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; padding: clamp(20px, 3vw, 32px); border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper-3); box-shadow: 6px 6px 0 var(--ink); }
+.cta-card p { margin: 0; flex: 1 1 320px; font: 400 clamp(22px, 2.4vw, 30px)/1.2 var(--serif); }
+
+/* ---------- closing ---------- */
+.closing { background: var(--night); color: var(--pale); }
+.closing .kicker { color: var(--night-rust); }
+.closing .note { background: var(--night-2); color: var(--pale); border-color: var(--pale); box-shadow: 5px 6px 0 rgba(0,0,0,.35); }
+.closing .note::before { background: var(--night-rust); color: var(--night); }
+.closing a { color: var(--night-rust); }
+.closing .btn { background: var(--night-2); color: var(--pale); border-color: var(--pale); box-shadow: 3px 3px 0 var(--pale); }
+.closing .btn--rust { background: var(--night-rust); color: var(--night); }
+.colophon { font-size: 14px; opacity: .75; margin-top: 60px; max-width: 720px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body class="no-js">
+<a class="home-link" data-island-return href="../index.html#run/khadakwasla-ultra">&larr; Home</a>
+<button class="btn sound" type="button" aria-pressed="false" data-sound>♪ Sound off</button>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="t-title">
+    <canvas data-hero aria-hidden="true"></canvas>
+    <div class="wrap hero__copy">
+      <p class="kicker">Khadakwasla Ultra · 55 km · 22 Nov 2026</p>
+      <h1 id="t-title">Fifty-<em>Five</em></h1>
+      <p class="hero__sub">The run that challenged me, overwhelmed me, and helped me conquer the daemon within.</p>
+      <p class="hero__lede">It takes a village to raise a child — and a team to run the ultra one races for hours. This is the day, from a 1:30 am alarm to the finish arch at noon. Scroll and the clock moves.</p>
+      <ul class="stats" aria-label="The run in numbers">
+        <li><b>55 km</b><span>distance</span></li>
+        <li><b>8:07:04</b><span>on the clock</span></li>
+        <li><b>70,000+</b><span>steps</span></li>
+        <li><b>7,207</b><span>kcal burned</span></li>
+        <li><b>600 m+</b><span>climbing</span></li>
+        <li><b>260+</b><span>runners</span></li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--rust" href="#dominoes">Start the day ↓</a>
+        <a class="btn" href="#comic">Read the comic</a>
+        <a class="btn" href="https://sankettambare.substack.com/p/khadakwasla-utlra-55-kms-challenge">The full blog ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EPILOGUE / DOMINOES ================= -->
+  <section class="chapter" id="dominoes" aria-labelledby="t-dom">
+    <div class="wrap">
+      <p class="kicker">Chapter 1 · The epilogue</p>
+      <h2 id="t-dom">Good dominoes fall one after another</h2>
+      <div class="prose">
+        <p>Who would have thought I would be standing at the start line of a 55 km ultra, on a chilly morning, somewhere in a village? It began about three years ago with one impulsive registration.</p>
+        <p class="note" data-when="what I’ve noticed">If you have the right intent and keep doing the things that matter, eventually everything lines up — as if a good set of dominoes starts to fall, one after another.</p>
+      </div>
+      <p class="mono" data-domino-hint>Tap the first domino.</p>
+      <div class="dominoes" data-dominoes>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">10K</span></span><span class="domino__cap">NDA Marathon 10 km — registered on a whim, without a single practice run.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">21K</span></span><span class="domino__cap">A similar, untrained half marathon.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">UE</span></span><span class="domino__cap">Regular training begins with team United Enduros.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">42K</span></span><span class="domino__cap">The first full marathon — in the first year itself.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">✕</span></span><span class="domino__cap">Leaving social media. Running filled the void.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">5:30</span></span><span class="domino__cap">Up at 5:30 every morning, asleep by 11–11:30.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">27+</span></span><span class="domino__cap">27+ races: halves, fulls and ultras, every run logged.</span></button>
+        <button class="domino" type="button"><span class="domino__tile"><span class="domino__n">55</span></span><span class="domino__cap">Khadakwasla Ultra, 55 km.</span></button>
+      </div>
+      <div class="prose">
+        <p class="note" data-when="now">The good people around me grew slowly, the running stabilised, and now I have both — good people, and a good habit of being with myself for some time every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRAINING ================= -->
+  <section class="chapter" id="training" aria-labelledby="t-train">
+    <div class="wrap">
+      <p class="kicker">Chapter 2 · The training</p>
+      <h2 id="t-train">Wake at 4, run alone till sunrise</h2>
+      <div class="prose">
+        <p>Two to three months out, the registration went in. Long runs start at 21 km and creep up — 25, 27, 29, 31, 34, 35 — with hill repeats, intervals and strength sessions in between. You are training the body to endure mental pressure, aches, fatigue, cramps and hardened legs.</p>
+      </div>
+      <div class="ladder" data-ladder aria-label="Long-run distances in training, in kilometres">
+        <div class="ladder__bar" style="--km:21"><span>21</span></div>
+        <div class="ladder__bar" style="--km:25"><span>25</span></div>
+        <div class="ladder__bar" style="--km:27"><span>27</span></div>
+        <div class="ladder__bar" style="--km:29"><span>29</span></div>
+        <div class="ladder__bar ladder__bar--bad" style="--km:31"><span>30+</span></div>
+        <div class="ladder__bar" style="--km:31"><span>31</span></div>
+        <div class="ladder__bar" style="--km:34"><span>34</span></div>
+        <div class="ladder__bar" style="--km:35"><span>35</span></div>
+      </div>
+      <p class="mono" style="color:var(--ink-soft)">Long runs, in kilometres, week by week. Rust: the day it went wrong.</p>
+
+      <div class="choice" data-choice>
+        <p class="kicker">The 30+ km day · too little sleep</p>
+        <p class="choice__q">Km 21. Severe acidity strikes. You almost throw up. Legs heavy, stomach empty and still in pain — and you’re alone. What do you do?</p>
+        <div class="choice__opts">
+          <button class="btn" type="button" data-pick="auto">Book an auto home</button>
+          <button class="btn" type="button" data-pick="walk">Walk a few hundred metres</button>
+        </div>
+        <p class="choice__out" data-out="auto" hidden>That option was right there. I didn’t take it. I walked a few hundred metres, then started run-walk —</p>
+        <p class="choice__out" data-out="walk" hidden>Same choice I made. A few hundred metres of walking, then run-walk —</p>
+        <p class="choice__out" data-out="both" hidden><span class="hand" style="font-size:1.5em">and finished that long run in good shape, without injury.</span></p>
+      </div>
+
+      <div class="prose" style="margin-top:44px">
+        <p class="note" data-when="4:30 am, alone">The long runs are brutal. You wake at 4, start at 4:30 and go alone for 3–4 hours straight. The mentality that develops along the way enables your mind and body to do things that seem impossible.</p>
+        <p>In a way, every training run simulates race day. You build the muscle memory and tell your body: I am going to run for the next few hours — you have to endure, sustain and keep going.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RACE WEEK ================= -->
+  <section class="chapter" id="eve" aria-labelledby="t-eve">
+    <div class="wrap">
+      <p class="kicker">Chapter 3 · Preparations for race day</p>
+      <h2 id="t-eve">Frankly, the training wasn’t consistent</h2>
+      <ul class="blockers" aria-label="What got in the way">
+        <li>a 3-week gap</li><li>Diwali week</li><li>a cold in the final week</li><li>a hectic 2-day hackathon</li><li>hydration plan: skipped</li>
+      </ul>
+      <div class="prose"><p>Rest and carb-loading matter most in race week. The body was tired from the hackathon; many things weren’t followed. Home at 9 pm — and the bags came first.</p></div>
+      <div class="pack" data-pack>
+        <div>
+          <p class="kicker">Pack the route bag · tap each item</p>
+          <div class="pack__items">
+            <button class="pack__item" type="button" data-item="gel">Gels ×4</button>
+            <button class="pack__item" type="button" data-item="salt">Salt tabs</button>
+            <button class="pack__item" type="button" data-item="cap">Cap</button>
+            <button class="pack__item" type="button" data-item="goggles">Goggles</button>
+            <button class="pack__item" type="button" data-item="bottle">Bottle</button>
+            <button class="pack__item" type="button" data-item="bib">Bib 55195</button>
+          </div>
+          <p class="pack__count" data-pack-count aria-live="polite">0 / 6 packed</p>
+        </div>
+        <div class="pack__bag" aria-hidden="true"><svg viewBox="0 0 300 280" data-bag></svg></div>
+      </div>
+      <div class="sleep">
+        <p class="kicker">Sleep · 11:00 pm → 1:30 am</p>
+        <div class="sleep__bar" role="img" aria-label="2.5 hours of sleep out of a recommended 8"><div class="sleep__fill"></div></div>
+        <div class="sleep__lbl"><span>2.5 h slept</span><span>8 h ideal</span></div>
+      </div>
+      <ol class="timeline" aria-label="Race morning">
+        <li><time>11:00 pm</time>Asleep, bags by the door.</li>
+        <li><time>1:30 am</time>Up again — two and a half hours later.</li>
+        <li><time>2:30 am</time>The day starts. A half-hour cab ride with Dhananjay Lele, another ultra-runner.</li>
+        <li><time>3:15 am</time>At the start. Breakfast: peanut butter and bread — the only fuel for what’s coming.</li>
+        <li><time>4:00 am</time>The gun.</li>
+      </ol>
+      <div class="prose" style="margin-top:30px">
+        <p class="note" data-when="3:15 am, the start area">Around 260+ runners. I didn’t personally know most of them, yet somehow I was connected to everyone — as an ultra-marathon runner. It was as if everyone’s energy combined and empowered all of us.</p>
+        <p class="note" data-when="3:50 am">A lot could go wrong. The acidity could spike, the muscles could cramp, dehydration might take over. The long 7+ hours seemed like a distant dream, still miles away.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE RACE ================= -->
+  <section class="race" id="race" aria-labelledby="t-race" data-race>
+    <div class="wrap race__intro">
+      <p class="kicker">Chapter 4 · The race day</p>
+      <h2 id="t-race">4:00 am → 11:00 am, around the dam waters</h2>
+      <p class="prose">Scroll to run. The clock, the sky and the kilometres move with you. The course circles the Khadakwasla dam waters toward Panshet and Warasgaon. The map is drawn from memory, not GPS.</p>
+    </div>
+    <div class="race__stage">
+      <div class="race__sticky">
+        <canvas class="race__canvas" data-race-canvas aria-hidden="true"></canvas>
+        <div class="hud" aria-hidden="true">
+          <div><b data-hud-km>0.0</b><span>km</span></div>
+          <div><b data-hud-clock>4:00</b><span>clock</span></div>
+          <div><b data-hud-steps>0</b><span>steps</span></div>
+          <div><b data-hud-kcal>0</b><span>kcal</span></div>
+        </div>
+        <div class="profile" aria-hidden="true">
+          <p>Course profile · a sketch (600 m+ total gain)</p>
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none" data-profile></svg>
+        </div>
+        <ol class="race__beats" data-beats>
+          <li class="beat" data-from="0" data-to="2.2"><p class="kicker">Km 0 · 4:00 am</p><h3>The bang</h3><p>The first few kilometres are crucial: warming up the muscles, the legs, the whole body. The cold helps you find the rhythm with a slow jog.</p><span class="q">Excited, uncertain, confused, confident and feared — all at the same time!</span></li>
+          <li class="beat" data-from="2.2" data-to="7"><p class="kicker">Km 2–7 · pitch dark</p><h3>Music from the villages</h3><p>Sometimes the roads are lit, sometimes not; sometimes clean, sometimes all potholes.</p><span class="q">The morning prayers in the villages were mesmerising for the tiring soul — as if the music was pushing you to keep going.</span></li>
+          <li class="beat" data-from="7" data-to="13"><p class="kicker">Km 7–13 · hold back</p><h3>Pace is a promise to your later self</h3><p>Control over pace in the early part pays off in the last kilometres.</p><span class="q">It might look like too much — yet it’s consistent practice, high morale, a firm why, and the will to keep going in the hardest moments.</span></li>
+          <li class="beat" data-from="13" data-to="19.5"><p class="kicker">Km 13–20 · the course</p><h3>Around the dam waters</h3><p>The route circles the Khadakwasla dam waters, heading toward Panshet and Warasgaon — hilly terrain with 600+ metres of elevation gain.</p></li>
+          <li class="beat" data-from="19.5" data-to="23.5"><p class="kicker">Km 21 · 6:45 am</p><h3>21 km in 2 h 45 m</h3><p>The first half marathon of the day, done as dawn arrives. Next target: the halfway mark at 28–29 km.</p></li>
+          <li class="beat" data-from="23.5" data-to="28"><p class="kicker">Km 24 → 33.4 · the hills</p><h3>The hardest stretch</h3><p>Continuous uphills and downhills. Water stations all along the route, with all the food you need — one of the best things about this race.</p></li>
+          <li class="beat" data-from="28" data-to="31"><p class="kicker">Km 28–30 · halfway</p><h3>The wall</h3><span class="q">It’s said runners hit the wall at around 30 km. Beyond that, it’s sheer mental energy that drives you.</span></li>
+          <li class="beat" data-from="31" data-to="35"><p class="kicker">Km 33.4 · about 9 am</p><h3>Cap on. Goggles on.</h3><p>Re-supplied the body at the aid station, put on the cap and goggles, and started the last stretch.</p></li>
+          <li class="beat" data-from="35" data-to="41"><p class="kicker">Km 34–41 · the hard moments</p><h3>Alone, exhausted, numb</h3><span class="q">The body is in great pain, the mid-day heat has started, you are alone, exhausted, the stomach in pain — the dehydrated body slowly becoming numb.</span></li>
+          <li class="beat" data-from="41" data-to="46.6"><p class="kicker">Km 41–48 · walk-run</p><h3>Thanks to Ritesh</h3><p>The best strategy here is to have someone to run with. Thanks to Ritesh, I kept going with walk-run all the way to km 47–48.</p></li>
+          <li class="beat" data-from="46.6" data-to="99"><p class="kicker">Km 48 · 11:00 am</p><h3>7 km. 1 h 30 m to cut-off.</h3><p>The sun at its peak.</p><span class="q">If I stop now, it’s really going to be tough to continue later.</span><p style="margin-top:12px"><a class="btn btn--rust" href="#wall">Walk the last 7 km yourself ↓</a></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE WALL ================= -->
+  <section class="chapter wall" id="wall" aria-labelledby="t-wall">
+    <div class="wrap">
+      <p class="kicker">Chapter 5 · The victory over the mind</p>
+      <h2 id="t-wall">One step at a time</h2>
+      <div class="prose"><p>From km 48 I chose to walk all the way, one step at a time. Now it’s your turn. <strong>Hold the button</strong> (or hold Space) to walk. Let go and you stop — and starting again is harder.</p></div>
+      <div class="wall__game" data-wall>
+        <canvas data-wall-canvas role="img" aria-label="A runner walking the last seven kilometres under the noon sun"></canvas>
+        <div class="wall__hud" aria-live="off">
+          <div><b data-wall-km>48.0</b><span>km</span></div>
+          <div style="text-align:right"><b data-wall-clock>11:00:00</b><span>cut-off 12:30</span></div>
+        </div>
+        <p class="wall__thought" data-wall-thought aria-live="polite"></p>
+      </div>
+      <div class="wall__controls">
+        <button class="btn btn--rust walk-btn" type="button" data-walk aria-pressed="false">Hold to walk</button>
+        <button class="btn" type="button" data-wall-skip>Skip to the finish</button>
+        <p class="wall__help">Each thought on screen is from the blog, at roughly the kilometre it hit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINISH + PHOTOS ================= -->
+  <section class="chapter finish" id="finish" aria-labelledby="t-fin">
+    <div class="wrap">
+      <p class="kicker">12:07:04 · the finish arch</p>
+      <h2 id="t-fin" class="sr">The finish</h2>
+      <p class="finish__time" aria-label="Finish time 8 hours 7 minutes 4 seconds">8:07:04<small>55 km · 70,000+ steps · 7,207 kcal · cold morning to scorching noon</small></p>
+      <div class="prose">
+        <p class="note" data-when="the last kilometres">This is the mental barrier that breaks when you cross that distance. Slowly, continuously, consistently, persistently, you put in every ounce of energy and every training-run lesson — and achieve something very few of us manage to do.</p>
+      </div>
+      <div class="reel" role="list" aria-label="Race-day photos">
+        <figure role="listitem"><img src="photos/i-love-ku.webp" alt="Sanket in a mint singlet, white sleeves and orange calf sleeves, pointing at a big I ♥ KU sign on a wall above the misty dam waters." loading="lazy" width="1000" height="1000"><figcaption>Morning haze on the dam waters — before the cap and goggles came out.</figcaption></figure>
+        <figure role="listitem"><img src="photos/superhero.webp" alt="Mid-race, laughing, punching both arms toward the camera with a yellow bottle in hand, bib 55195 on his shorts." loading="lazy" width="667" height="1000"><figcaption>Somewhere on the course, still laughing for the camera.</figcaption></figure>
+        <figure role="listitem"><img src="photos/arms-wide.webp" alt="Running down a tree-lined road with arms spread wide and a big grin, two runners behind." loading="lazy" width="667" height="1000"><figcaption>Arms wide, bottle up, cap and goggles on.</figcaption></figure>
+        <figure role="listitem"><img src="photos/finish-arch.webp" alt="Walking the red carpet under the finish arch, arms raised; the clock above reads 12:07:04." loading="lazy" width="1000" height="666"><figcaption>12:07:04 on the arch clock. Done.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMIC ================= -->
+  <section class="chapter comic" id="comic" aria-labelledby="t-comic">
+    <div class="wrap">
+      <p class="kicker">The comic · five panels</p>
+      <h2 id="t-comic">Fifty-Five, in five frames</h2>
+      <div class="prose"><p>The whole day on one strip: the night before, the dark start, the hills, km 48 and the arch. Tap a panel to open it; every panel is a PNG you can download and share.</p></div>
+      <div class="strip" data-strip>
+        <figure><a class="panel" href="comic/01-night-before.png"><img src="comic/01-night-before.webp" alt="Night. The runner packs a venue bag and a route bag beside a clock reading 01:30." loading="lazy" width="800" height="800"></a><figcaption><span>1 · The night before</span><a href="comic/01-night-before.png" download>PNG</a></figcaption></figure>
+        <figure><a class="panel" href="comic/02-start.png"><img src="comic/02-start.webp" alt="Pitch dark at the start gantry, clock at 04:00:00, music from a village temple." loading="lazy" width="800" height="800"></a><figcaption><span>2 · 4:00 am</span><a href="comic/02-start.png" download>PNG</a></figcaption></figure>
+        <figure><a class="panel" href="comic/03-hills.png"><img src="comic/03-hills.webp" alt="Climbing a switchback above the dam waters toward the 33.4 km aid station." loading="lazy" width="800" height="800"></a><figcaption><span>3 · The hills</span><a href="comic/03-hills.png" download>PNG</a></figcaption></figure>
+        <figure><a class="panel" href="comic/04-km-48.png"><img src="comic/04-km-48.webp" alt="Walking past the 48 km milestone under a blazing sun, Ritesh behind." loading="lazy" width="800" height="800"></a><figcaption><span>4 · Km 48</span><a href="comic/04-km-48.png" download>PNG</a></figcaption></figure>
+        <figure><a class="panel" href="comic/05-finish.png"><img src="comic/05-finish.webp" alt="Arms up under the finish arch, clock reading 12:07:04." loading="lazy" width="800" height="800"></a><figcaption><span>5 · The finish</span><a href="comic/05-finish.png" download>PNG</a></figcaption></figure>
+      </div>
+      <p class="mono"><a href="comic/fifty-five-strip.png" download>Download the whole strip (PNG)</a></p>
+      <div class="cta-card">
+        <p>The comic is the trailer. The full story — the training, the doubts, and what this one habit changed — is on the blog.</p>
+        <a class="btn btn--rust" href="https://sankettambare.substack.com/p/khadakwasla-utlra-55-kms-challenge">Read “Khadakwasla Ultra 55 Kms Challenge” ↗</a>
+      </div>
+    </div>
+    <dialog class="lightbox" data-lightbox aria-label="Comic panel">
+      <div class="lightbox__inner" data-lightbox-body></div>
+      <div class="lightbox__nav"><button class="btn" type="button" data-lb="-1">← Prev</button><button class="btn" type="button" data-lb="close">Close</button><button class="btn" type="button" data-lb="1">Next →</button></div>
+    </dialog>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="chapter closing" id="redefine" aria-labelledby="t-close">
+    <div class="wrap">
+      <p class="kicker">Chapter 6 · The journey that redefines you</p>
+      <h2 id="t-close">The real reel</h2>
+      <div class="prose" style="margin-top:28px">
+        <p class="note" data-when="you start small">You start small: small dreams, a small world, everything tied to social-media ambitions. Then you decide to open up your small world — observe, absorb, relive the moments, read books, read the people, explore the hidden side of your own world.</p>
+        <p class="note" data-when="the question">A lot of information and knowledge exists around us. The question is: what are we doing to consolidate it?</p>
+        <p class="note" data-when="what changed">It gave me the chance to scroll through the real reel of life, unveil the hidden layers, see what matters and what’s temporary — and slowly restore the humane abilities in the modern world.</p>
+        <p>All this is the effect of one single habit, long-distance running, chosen deliberately every day. This 55 km helped me become a more polished version of an over-thinking soul.</p>
+        <p>It couldn’t have happened without the guidance and support of team <strong>United Enduros</strong> — thank you for every ounce of effort that kept me afloat in a digital world where habits and control slip out of hand so easily.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--rust" href="https://sankettambare.substack.com/p/khadakwasla-utlra-55-kms-challenge">Read the full blog ↗</a>
+        <a class="btn" href="https://sankettambare.in/sports">Every race ↗</a>
+        <a class="btn" href="https://sankettambare.in/training">Every training run ↗</a>
+        <a class="btn" href="#top">Run it again ↑</a>
+      </div>
+      <p class="colophon">Made from the blog, four race-day photos and a lot of ink. The runner, comic and map are drawn in code. The course map and elevation profile are sketches of the shape of the day, not GPS. Times between the known splits (21 km at 2:45, 33.4 km around 9 am, 48 km at 11 am, finish 12:07:04) are interpolated.</p>
+    </div>
+  </section>
+</main>
+
+<script>document.body.classList.remove('no-js');</script>
+<script src="runner.js"></script>
+<script src="comic.js"></script>
+<script src="story.js"></script>
+<script type="module" src="race3d.js"></script>
+<script src="../assets/chrome/chrome.js" defer data-stop="run"></script>
+</body>
+</html>
