@@ -307,6 +307,59 @@ table.t td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
   .part-name{display:none;}
 }
 
+/* --- Phones ---------------------------------------------------------------
+ * Title, then the drawing or clip, then the words; the wide table stacks; the
+ * drawings' own labels grow; clips and the portal screenshot swap for
+ * phone-shaped versions (see the script and <picture>).
+ * ------------------------------------------------------------------------- */
+@media (max-width:760px) and (min-height:481px){
+  .slide{padding:64px 16px 84px;}
+  .split:has(> figure){display:flex;flex-direction:column;align-items:stretch;gap:0!important;}
+  .split:has(> figure) > div{display:contents;}
+  .split:has(> figure) > div > *{order:2;}
+  .split:has(> figure) > div > :is(.eyebrow,h1,h2){order:0;}
+  .split > figure{order:1;margin:4px 0 18px;}
+  .title h1{font-size:64px;margin-bottom:14px;}
+  .title .eyebrow{letter-spacing:.08em;}
+  .three,.four,.five{gap:12px;}
+  .five > .card:last-child{grid-column:1/-1;}
+  .card{padding:14px 15px;}
+  .lead{font-size:17px;color:var(--prose);}
+  .note,.card .note{font-size:14.5px;}
+  .stats span{letter-spacing:.1em;}
+  .il-t,.il-ta{font-size:33px!important;}
+  .il-m{font-size:19px!important;}
+  .il-m.il-big{font-size:29px!important;}
+  .clip video{aspect-ratio:600/984;max-width:290px;margin:0 auto;border-radius:18px;}
+  .clip figcaption{text-align:center;}
+  .tw{overflow:visible;}
+  table.t{min-width:0;}
+  table.t thead{display:none;}
+  table.t,table.t tbody{display:block;}
+  table.t tr{display:block;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 15px;margin-bottom:12px;}
+  table.t td{display:block;border:none;padding:0 0 8px;font-size:15px;}
+  table.t tr{position:relative;}table.t td:last-child{position:absolute;top:10px;right:12px;padding:0;}table.t td:nth-child(3){padding-bottom:0;}
+  table.t td:first-child{white-space:normal;font-size:16px;padding-right:104px;}
+  table.t code{overflow-wrap:anywhere;}
+  .rail{gap:8px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));}
+  .rail > button{min-width:44px;min-height:44px;padding:0 12px;}
+  .theme{min-height:40px;padding:0 10px;}
+  .ticks{gap:2px;}
+  .ticks button.gap{margin-left:0;}
+}
+/* A phone on its side: give the slide the height back. */
+@media (max-height:480px){
+  .slide{padding:54px 24px 62px;}
+  .topbar{padding:6px 14px;}
+  .rail{padding:6px 14px;}
+  .split,.split.wide-l,.split.wide-r{grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+  .title h1{font-size:52px;}
+  .inner > .illo{max-width:460px!important;}
+  .four{grid-template-columns:repeat(4,1fr);}
+  .five{grid-template-columns:repeat(5,1fr);}
+  .card{padding:10px 12px;}
+}
+
 @media (prefers-reduced-motion: reduce){
   .track{scroll-behavior:auto;}
   .js .rv{opacity:1;transform:none;transition:none;}
@@ -554,7 +607,7 @@ table.t.script td:nth-child(2){font-family:var(--font-mono);font-size:12.5px;col
         </ul>
         <p class="note mt">We also read three other official sites: the environment ministry&rsquo;s orders, the Maharashtra Pollution Control Board, and Maharashtra&rsquo;s state clearance authority.</p>
       </div>
-      <figure class="shot rv" style="--d:2"><img src="assets/environment-watch/parivesh.webp" alt="The public List of Minutes of Meeting on PARIVESH: a table with serial number, minutes number, sector, meeting dates and a download arrow for each row, 66 pages long." width="1150" height="750" loading="lazy"><figcaption>PARIVESH, List of Minutes of Meeting. 66 pages of rows for the central expert committees alone. December 2026.</figcaption></figure>
+      <figure class="shot rv" style="--d:2"><picture><source media="(max-width:760px) and (min-height:481px)" srcset="assets/environment-watch/parivesh-phone.webp" width="612" height="448"><img src="assets/environment-watch/parivesh.webp" alt="The public List of Minutes of Meeting on PARIVESH: a table with serial number, minutes number, sector, meeting dates and a download arrow for each row, 66 pages long." width="1150" height="750" loading="lazy"></picture><figcaption>PARIVESH, List of Minutes of Meeting. 66 pages of rows for the central expert committees alone. December 2026.</figcaption></figure>
     </div>
   </section>
 
@@ -707,7 +760,7 @@ table.t.script td:nth-child(2){font-family:var(--font-mono);font-size:12.5px;col
       <figure class="illo rv" style="--d:2;">
 <svg viewBox="0 0 800 450" role="img" aria-label="Blot holds a rubber stamp over a record marked unchecked in a dashed box. Behind him a tray labelled sent back holds two pages. Handwritten: say it on every record.">
 <rect class="il-bg" width="800" height="450"/>
-<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><rect class="il-o" x="470" y="150" width="230" height="242" rx="6"/><path class="il-thin" d="M492 184H676M492 204H650M492 224H676M492 244H620M492 340H676M492 360H640"/><g transform="rotate(-7 585 292)"><rect x="500" y="268" width="170" height="46" rx="6" fill="none" style="stroke:var(--i-acc);stroke-width:3.2" stroke-dasharray="9 7"/><text class="il-m" x="585" y="298" text-anchor="middle" font-weight="600" font-size="19" style="font-size:19px;fill:var(--i-acc-text)">UNCHECKED</text></g><path class="il-f" d="M398 250H452V264H398ZM418 218H432V250H418Z"/><circle class="il-f" cx="425" cy="212" r="11"/><g transform="translate(240 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 1)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-118)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-118)"/></g></g><g transform="rotate(-8 100.0 299.0)"><rect class="il-o" x="70" y="260" width="60" height="78" rx="3"/><path class="il-thin" d="M80 276H110M80 290H120M80 304H120"/></g><g transform="rotate(12 150.0 339.0)"><rect class="il-o" x="120" y="300" width="60" height="78" rx="3"/><path class="il-thin" d="M130 316H160M130 330H170M130 344H170"/></g><path class="il-l" d="M56 392L70 352H190L204 392Z" style="fill:var(--i-paper)"/><text class="il-t" x="130" y="380" text-anchor="middle" style="font-size:21px">sent back</text><text class="il-t" x="320" y="90" text-anchor="middle">say it on</text><text class="il-ta" x="320" y="122" text-anchor="middle">every record</text>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><rect class="il-o" x="470" y="150" width="230" height="242" rx="6"/><path class="il-thin" d="M492 184H676M492 204H650M492 224H676M492 244H620M492 340H676M492 360H640"/><g transform="rotate(-7 585 292)"><rect x="500" y="268" width="170" height="46" rx="6" fill="none" style="stroke:var(--i-acc);stroke-width:3.2" stroke-dasharray="9 7"/><text class="il-m il-big" x="585" y="298" text-anchor="middle" font-weight="600" style="font-size:19px;fill:var(--i-acc-text)">UNCHECKED</text></g><path class="il-f" d="M398 250H452V264H398ZM418 218H432V250H418Z"/><circle class="il-f" cx="425" cy="212" r="11"/><g transform="translate(240 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 1)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-118)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-118)"/></g></g><g transform="rotate(-8 100.0 299.0)"><rect class="il-o" x="70" y="260" width="60" height="78" rx="3"/><path class="il-thin" d="M80 276H110M80 290H120M80 304H120"/></g><g transform="rotate(12 150.0 339.0)"><rect class="il-o" x="120" y="300" width="60" height="78" rx="3"/><path class="il-thin" d="M130 316H160M130 330H170M130 344H170"/></g><path class="il-l" d="M56 392L70 352H190L204 392Z" style="fill:var(--i-paper)"/><text class="il-t" x="130" y="380" text-anchor="middle" style="font-size:21px">sent back</text><text class="il-t" x="320" y="90" text-anchor="middle">say it on</text><text class="il-ta" x="320" y="122" text-anchor="middle">every record</text>
 <rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
 </svg>
 </figure>
@@ -892,6 +945,16 @@ table.t.script td:nth-child(2){font-family:var(--font-mono);font-size:12.5px;col
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var PARTS = { open: 'I · The idea', src: 'II · The papers', how: 'III · How it works', site: 'IV · The site', tech: 'V · Under the hood', close: 'What next' };
   var current = 0;
+
+  // Phones get phone-shaped recordings, so the text in them can be read.
+  if (window.matchMedia('(max-width:760px) and (min-height:481px)').matches) {
+    track.querySelectorAll('video[data-loop]').forEach(function (v) {
+      var src = v.querySelector('source');
+      src.src = src.getAttribute('src').replace('.mp4', '-phone.mp4');
+      v.poster = v.getAttribute('poster').replace('.webp', '-phone.webp');
+      v.load();
+    });
+  }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
