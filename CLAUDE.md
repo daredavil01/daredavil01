@@ -155,6 +155,14 @@ presentations/
                                    take action, every page, how sources are
                                    recorded, the build (Blot, inline SVG)
   assets/pumped-storage/          Screenshots used by that deck (webp)
+  environment-watch.html          Environment Watch: the 20-slide illustrated deck
+                                   on the public policy project at
+                                   environment-watch.sankettambare.in — why it
+                                   exists, how clearance PDFs are collected, read
+                                   by AI and checked, the data points, the site,
+                                   portal endpoints and caveats (Blot, inline SVG)
+  assets/environment-watch/       A PARIVESH screenshot and three silent screen
+                                   recordings with posters, used by that deck
   projects-page-revamp.html       Projects, Reborn: the 12-slide deck on
                                    rebuilding /projects — data model, four
                                    views, and the bugs the work surfaced

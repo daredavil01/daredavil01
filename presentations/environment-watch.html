@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 20-slide illustrated deck on Environment Watch, a public policy project that uses AI to read India's environmental clearance documents and put every decision in one place: why it exists, how the data is collected, read and checked, what is extracted, the site, the portal endpoints and the technical caveats.">
+<title>Environment Watch: the deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap">
+
+<script>
+// Before first paint: the stored theme must already be on <html>, and `js`
+// tells the CSS it may hide things that the script will later reveal.
+(function(){
+  document.documentElement.className += ' js';
+  try{
+    var t = localStorage.getItem('deck-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  }catch(e){ /* private mode, blocked storage — follow the system */ }
+})();
+</script>
+
+<style>
+/* The field-journal look of the Logbook deck (logbook.html): warm paper,
+ * iron-gall ink and vermilion by day, deep indigo by night. */
+:root{
+  color-scheme: light;
+  --paper:#f4eee3; --paper-2:#ebe3d4; --card:#fbf8f2; --sunk:#e6dccb;
+  --ink:#211b15; --prose:#3b332b; --muted:#6c6155; --faint:#998d7f;
+  --rule:rgba(33,27,21,.16); --hair:rgba(33,27,21,.08);
+  --accent:#b33d19; --accent-text:#9c3314; --accent-soft:rgba(179,61,25,.12);
+  --en:#34508f; --mr:#b06f0c; --ask:#1d7a73; --gold:#a07a2c;
+  --r0:#cf8f68; --r1:#7d9fbc; --r2:#98ad6a; --r3:#bd88a8; --r4:#d4ab57; --r5:#6aa89a;
+  --night:#0d0c1c; --night-2:#1b1838; --star:#f6edd9;
+  --shadow:0 1px 2px rgba(33,27,21,.06),0 14px 34px -12px rgba(33,27,21,.26);
+  --focus:#b33d19;
+  /* illustration inks (riso: paper, one ink, one or two spot colours) */
+  --i-paper:#efe6d5; --i-ink:#211b15; --i-blot:#2a2420; --i-body:#fbf8f2; --i-eye:#fbf8f2;
+  --i-acc:#c4532c; --i-acc-soft:#f0c9b4; --i-acc-text:#9c3314;
+  --i-en:#4e69a8; --i-en-soft:#c9d3ea; --i-mr:#c98a1c; --i-mr-soft:#f1dcb0;
+  --i-teal:#2f8c84; --i-off:rgba(33,27,21,.10); --i-night:#1b1838; --i-star:#f6edd9;
+  --font-display:"Instrument Serif","Tiro Devanagari Marathi",Georgia,serif;
+  --font-mr:"Tiro Devanagari Marathi","Instrument Serif",serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-kick:"Plus Jakarta Sans","Inter",sans-serif;
+  --font-hand:"Caveat","Segoe Print",cursive;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#14121d; --paper-2:#1b1827; --card:#1f1c2b; --sunk:#2a2638;
+    --ink:#efe7d7; --prose:#dcd3c3; --muted:#aaa08f; --faint:#7f7768;
+    --rule:rgba(239,231,215,.16); --hair:rgba(239,231,215,.07);
+    --accent:#f08a5d; --accent-text:#f5a37e; --accent-soft:rgba(240,138,93,.14);
+    --en:#94aaf2; --mr:#f0b452; --ask:#52c7b9; --gold:#e2c17d;
+    --r0:#b56c4a; --r1:#4f78a0; --r2:#6d8a45; --r3:#94618a; --r4:#b08b37; --r5:#3f8a7a;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.7);
+    --focus:#f5a37e;
+    --i-paper:#1d1a2a; --i-ink:#efe7d7; --i-blot:#0f0d17; --i-body:#2a2638; --i-eye:#efe7d7;
+    --i-acc:#ea8358; --i-acc-soft:#5a2c1d; --i-acc-text:#f5a37e;
+    --i-en:#94aaf2; --i-en-soft:#2f3a63; --i-mr:#f0b452; --i-mr-soft:#4d3815;
+    --i-teal:#52c7b9; --i-off:rgba(0,0,0,.32); --i-night:#0b0a16; --i-star:#f6edd9;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#14121d; --paper-2:#1b1827; --card:#1f1c2b; --sunk:#2a2638;
+  --ink:#efe7d7; --prose:#dcd3c3; --muted:#aaa08f; --faint:#7f7768;
+  --rule:rgba(239,231,215,.16); --hair:rgba(239,231,215,.07);
+  --accent:#f08a5d; --accent-text:#f5a37e; --accent-soft:rgba(240,138,93,.14);
+  --en:#94aaf2; --mr:#f0b452; --ask:#52c7b9; --gold:#e2c17d;
+  --r0:#b56c4a; --r1:#4f78a0; --r2:#6d8a45; --r3:#94618a; --r4:#b08b37; --r5:#3f8a7a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.7);
+  --focus:#f5a37e;
+  --i-paper:#1d1a2a; --i-ink:#efe7d7; --i-blot:#0f0d17; --i-body:#2a2638; --i-eye:#efe7d7;
+  --i-acc:#ea8358; --i-acc-soft:#5a2c1d; --i-acc-text:#f5a37e;
+  --i-en:#94aaf2; --i-en-soft:#2f3a63; --i-mr:#f0b452; --i-mr-soft:#4d3815;
+  --i-teal:#52c7b9; --i-off:rgba(0,0,0,.32); --i-night:#0b0a16; --i-star:#f6edd9;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  background:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .13 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;}
+a{color:var(--accent-text);text-underline-offset:3px;}
+img{max-width:100%;}
+[lang="mr"],.mr{font-family:var(--font-mr);}
+
+/* --- Deck shell ---------------------------------------------------------- */
+.track{
+  display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  height:100dvh;scrollbar-width:none;
+}
+.track::-webkit-scrollbar{display:none;}
+.slide{
+  flex:0 0 100%;width:100%;height:100dvh;scroll-snap-align:start;
+  display:flex;align-items:center;justify-content:center;
+  padding:68px 28px 96px;overflow-y:auto;overflow-x:hidden;
+}
+.slide > .inner{margin:auto 0;}
+.inner{width:100%;max-width:1160px;}
+
+.eyebrow{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--font-kick);font-size:11px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent-text);margin-bottom:14px;
+}
+.eyebrow .num{
+  color:var(--paper);background:var(--ink);padding:3px 8px;letter-spacing:.08em;border-radius:3px;
+  font-variant-numeric:tabular-nums;
+}
+.eyebrow .part{color:var(--muted);}
+h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-.012em;margin:0 0 14px;color:var(--ink);}
+h1{font-size:clamp(56px,8.4vw,118px);line-height:.94;}
+h2{font-size:clamp(34px,4.3vw,58px);line-height:1.02;}
+h1 em,h2 em{font-style:italic;color:var(--accent);}
+h3{font-family:var(--font-kick);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;}
+p{margin:0 0 12px;color:var(--prose);}
+.lead{font-size:clamp(16px,1.55vw,19px);color:var(--muted);max-width:64ch;}
+.note{font-size:13.5px;color:var(--muted);}
+.hand{font-family:var(--font-hand);font-weight:600;}
+.serif{font-family:var(--font-display);}
+.quote{font-family:var(--font-display);font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.25;color:var(--ink);}
+strong{color:var(--ink);font-weight:650;}
+code{
+  font-family:var(--font-mono);font-size:.84em;background:var(--sunk);
+  border-radius:5px;padding:1px 5px;color:var(--ink);
+}
+pre{
+  font-family:var(--font-mono);font-size:12.5px;line-height:1.62;
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:14px 16px;overflow-x:auto;margin:0;color:var(--prose);
+}
+pre .c{color:var(--faint);} pre .k{color:var(--accent-text);} pre .s{color:var(--ask);} pre .n{color:var(--en);}
+.mt{margin-top:22px;} .mt-s{margin-top:12px;}
+
+/* --- Layout -------------------------------------------------------------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.split.wide-l{grid-template-columns:1.2fr .8fr;}
+.split.wide-r{grid-template-columns:.82fr 1.18fr;}
+.split.top{align-items:start;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.stack > * + *{margin-top:14px;}
+.split > *,.two > *,.three > *,.four > *,.five > *{min-width:0;}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+@media (max-width:900px){
+  .split,.split.wide-l,.split.wide-r,.two,.three{grid-template-columns:1fr;gap:24px;}
+  .four,.five{grid-template-columns:1fr 1fr;}
+  .slide{padding:64px 16px 92px;}
+}
+
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:0 1px 0 var(--hair);}
+.card p:last-child{margin-bottom:0;}
+.card h4{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.1;margin:0 0 6px;color:var(--ink);}
+.card .k{font-family:var(--font-kick);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-text);margin:0 0 6px;}
+.card.ink{background:var(--ink);border-color:var(--ink);}
+.card.ink h4,.card.ink p{color:var(--paper);}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--prose);
+  background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:3px 11px;
+}
+.chip.acc{background:var(--accent-soft);color:var(--accent-text);border-color:transparent;}
+.dot-en,.dot-mr{display:inline-block;width:10px;height:10px;vertical-align:-1px;}
+.dot-en{border-radius:50%;background:var(--en);}
+.dot-mr{background:var(--mr);transform:rotate(45deg) scale(.86);}
+
+/* Big numbers */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.stats > div{padding:14px 14px 12px 0;}
+.stats b{display:block;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,3.6vw,50px);line-height:1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;}
+.stats span{display:block;font-family:var(--font-kick);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr;}}
+
+/* Screenshots */
+.shot{margin:0;}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);box-shadow:var(--shadow);background:var(--card);}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:9px;}
+.shot.crop img{object-fit:cover;object-position:top;}
+.shot.phone{max-width:260px;justify-self:center;}
+.shot.phone img{border-radius:26px;border:7px solid var(--ink);}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;}
+.phones .shot.phone{flex:0 1 230px;}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;}
+.strip > .shot{flex:0 0 min(300px,72vw);scroll-snap-align:start;}
+
+ul.plain{list-style:none;margin:0;padding:0;}
+ul.plain li{position:relative;padding-left:22px;margin-bottom:9px;color:var(--prose);font-size:15px;}
+ul.plain li::before{content:"";position:absolute;left:3px;top:8px;width:7px;height:7px;background:var(--accent);transform:rotate(45deg);}
+ul.plain li:last-child{margin-bottom:0;}
+ul.plain.en li::before{border-radius:50%;transform:none;background:var(--en);}
+
+.flag{border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;padding:12px 16px;margin-top:16px;}
+.flag p{margin:0;font-size:14.5px;}
+
+/* Bug cards: symptom → cause → fix */
+.bug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--card);}
+.bug > div{padding:12px 14px;border-right:1px solid var(--rule);}
+.bug > div:last-child{border-right:none;}
+.bug h3{margin-bottom:6px;}
+.bug p{margin:0;font-size:14px;}
+.bug .fix{background:var(--accent-soft);}
+.bug + .bug{margin-top:12px;}
+@media (max-width:760px){.bug{grid-template-columns:1fr;}.bug > div{border-right:none;border-bottom:1px solid var(--rule);}}
+
+/* A table */
+table.t{width:100%;border-collapse:collapse;font-size:14px;}
+table.t th{font-family:var(--font-kick);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:0 10px 8px 0;border-bottom:1px solid var(--rule);}
+table.t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--hair);vertical-align:top;color:var(--prose);}
+table.t td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+
+/* Prompt quotes — the user's own words */
+.prompt{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px 14px 46px;}
+.prompt::before{content:"\201C";position:absolute;left:14px;top:2px;font-family:var(--font-display);font-size:56px;line-height:1;color:var(--accent);}
+.prompt p{font-family:var(--font-display);font-size:clamp(19px,1.9vw,24px);line-height:1.3;color:var(--ink);margin:0;}
+.prompt small{display:block;margin-top:8px;font-family:var(--font-kick);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+
+/* Timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:26px;}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px dashed var(--accent);}
+.tl > div{position:relative;padding:36px 16px 0 0;}
+.tl > div::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);}
+.tl b{display:block;font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1;color:var(--ink);}
+.tl i{display:block;font-style:normal;font-family:var(--font-kick);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text);margin:6px 0 8px;}
+.tl p{font-size:14px;margin:0;}
+@media (max-width:760px){.tl{grid-template-columns:1fr;}.tl::before{left:7px;right:auto;top:0;bottom:0;border-top:none;border-left:2px dashed var(--accent);}.tl > div{padding:0 0 18px 30px;}.tl > div::before{top:2px;}}
+
+/* Pipeline (data flow) */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;}
+.flow > .card{flex:1 1 150px;position:relative;margin-right:26px;}
+.flow > .card:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:20px;}
+.flow > .card:last-child{margin-right:0;}
+@media (max-width:900px){.flow > .card{flex:1 1 100%;margin-right:0;margin-bottom:24px;}.flow > .card:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-24px;transform:none;}}
+
+/* Screen recordings */
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--rule);box-shadow:var(--shadow);background:var(--card);}
+
+/* Data points, outcome bars, wide table */
+.fields > div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.fields b{font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.1;color:var(--ink);}
+.fields p{margin:0;font-size:15px;}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center;margin-bottom:10px;}
+.bar span{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.2;}
+.bar small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);}
+.bar i{display:block;height:20px;width:var(--w);min-width:3px;background:var(--faint);border-radius:0 4px 4px 0;}
+.bar.hot i{background:var(--accent);}
+.bar b{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1;color:var(--ink);text-align:right;font-variant-numeric:lining-nums tabular-nums;}
+.tw{overflow-x:auto;}
+@media (max-width:900px){table.t{min-width:760px;}.fields > div{grid-template-columns:1fr;gap:2px;}.bar{grid-template-columns:112px minmax(0,1fr) 50px;}}
+
+/* --- Illustrations: the illo method, drawn by hand ----------------------- */
+.illo{margin:0;border-radius:20px;overflow:hidden;background:var(--i-paper);border:1px solid var(--rule);}
+.illo svg{display:block;width:100%;height:auto;}
+.illo figcaption{font-size:13px;color:var(--muted);padding:9px 14px 11px;border-top:1px solid var(--rule);background:var(--card);}
+.il-bg{fill:var(--i-paper)}
+.il-grain{pointer-events:none}
+:root[data-theme="dark"] .il-grain{opacity:.5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .il-grain{opacity:.5}}
+
+/* --- Motion --------------------------------------------------------------
+ * The script puts .on on the slide in view (and takes it off when it leaves,
+ * so coming back replays). Anything hidden waits for `.js`, so the deck still
+ * reads with scripts off.
+ * ------------------------------------------------------------------------- */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 110ms);}
+.js .slide.on .rv{opacity:1;transform:none;}
+.js .slide .ink-in{stroke-dasharray:1;stroke-dashoffset:0;}
+.js .slide.on .ink-in{animation:inkIn 1.6s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--d,0) * 120ms);}
+@keyframes inkIn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.js .slide.on .bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.js .slide.on .twinkle{animation:twinkle 2.6s ease-in-out infinite;animation-delay:calc(var(--d,0) * 230ms);}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* --- Topbar + rail (shared with the other decks) ------------------------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;pointer-events:none;}
+.topbar > *{pointer-events:auto;}
+.home,.theme{
+  font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;
+}
+.home:hover,.theme:hover{color:var(--accent-text);border-color:var(--accent);}
+.theme{display:inline-flex;align-items:center;gap:7px;cursor:pointer;line-height:1;}
+.rail{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--paper-2);border-top:1px solid var(--rule);}
+.rail button{font:inherit;font-size:15px;line-height:1;cursor:pointer;background:var(--card);color:var(--prose);border:1px solid var(--rule);border-radius:999px;padding:7px 13px;}
+.rail button:hover:not(:disabled){border-color:var(--accent);color:var(--accent-text);}
+.rail button:disabled{opacity:.35;cursor:default;}
+.part-name{font-family:var(--font-kick);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.ticks{display:flex;gap:4px;flex:1;overflow:hidden;}
+.ticks button{flex:1;min-width:0;height:6px;padding:0;border-radius:999px;background:var(--sunk);border:none;}
+.ticks button.gap{margin-left:8px;}
+.ticks button[aria-current="true"]{background:var(--accent);}
+.counter{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media (max-width:760px){
+  .topbar{background:var(--paper);border-bottom:1px solid var(--rule);padding:9px 14px;}
+  .home,.theme{border-color:transparent;background:transparent;padding:4px 6px;}
+  .part-name{display:none;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .track{scroll-behavior:auto;}
+  .js .rv{opacity:1;transform:none;transition:none;}
+  *,*::before,*::after{animation:none!important;}
+}
+
+/* --- Contents (slide 2) and the six-chapter grid ------------------------- */
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.toc a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;color:var(--prose);transition:border-color .2s,transform .2s;}
+.toc a:hover{border-color:var(--accent);transform:translateY(-2px);}
+.toc span{display:block;font-family:var(--font-kick);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text);}
+.toc b{display:block;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05;color:var(--ink);margin:6px 0 6px;}
+.toc em{display:block;font-style:normal;font-size:14px;color:var(--muted);}
+@media (max-width:900px){.toc{grid-template-columns:1fr;}}
+a.card.ch{display:block;text-decoration:none;color:inherit;position:relative;padding-top:18px;transition:border-color .2s,transform .2s;}
+a.card.ch:hover{border-color:var(--accent);transform:translateY(-2px);}
+a.card.ch .nm{position:absolute;right:16px;top:8px;font-family:var(--font-display);font-style:italic;font-size:42px;line-height:1;color:var(--accent);opacity:.85;}
+a.card.ch h4{font-size:28px;}
+@media (max-width:900px){.chapters-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.chapters-grid{grid-template-columns:1fr;}}
+
+/* --- Title ---------------------------------------------------------------- */
+.title h1{margin-bottom:22px;}
+.title .lead{max-width:56ch;}
+
+.links a{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink);}
+.links a:hover{border-color:var(--accent);color:var(--accent-text);}
+table.t.script td:last-child{font-family:var(--font-display);font-size:17px;line-height:1.3;color:var(--ink);}
+table.t.script td:nth-child(2){font-family:var(--font-mono);font-size:12.5px;color:var(--muted);}
+
+/* A bug card beside an illustration: one row each, label on the left. */
+.split .bug{grid-template-columns:1fr;}
+.split .bug > div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;align-items:baseline;border-right:none;border-bottom:1px solid var(--rule);}
+.split .bug > div:last-child{border-bottom:none;}
+.split .bug h3{margin:0;}
+
+/* Blot, the illo method's deadpan ink-drop, and the props he works with.
+ * Every fill is a token, so the same drawings flip for dark mode: by day an
+ * ink drop with paper eyes, by night a bone-white drop on indigo. Blot's tip
+ * is the only accent on his body; each scene allows one or two more. */
+.il-k{fill:var(--i-ink);stroke:var(--i-ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.il-kl{fill:none;stroke:var(--i-ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.il-eye{fill:var(--i-paper)}
+.il-tip{fill:var(--i-acc)}
+.il-plate{fill:var(--i-acc);stroke:var(--i-acc);stroke-width:1.4;stroke-linejoin:round;opacity:.8}
+.il-seam{fill:none;stroke:var(--i-paper);stroke-width:2.7;opacity:.42}
+.il-gap{fill:none;stroke:var(--i-paper);stroke-width:2.8}
+.il-crease{fill:none;stroke:var(--i-paper);stroke-width:.5;stroke-linecap:round;opacity:.35}
+/* props: scene units, one line weight to match Blot at 1.6x */
+.il-o{fill:var(--i-paper);stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.il-l{fill:none;stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.il-f{fill:var(--i-ink);stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round}
+.il-thin{fill:none;stroke:var(--i-ink);stroke-width:1.5;stroke-linecap:round;opacity:.45}
+.il-a{fill:var(--i-acc);stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round}
+.il-as{fill:var(--i-acc-soft);stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round}
+.il-al{fill:none;stroke:var(--i-acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.il-dots{fill:none;stroke:var(--i-acc);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:0 9}
+.il-en{fill:var(--i-en);stroke:var(--i-ink);stroke-width:1.8}
+.il-mr{fill:var(--i-mr);stroke:var(--i-ink);stroke-width:1.8;stroke-linejoin:round}
+.il-ens{fill:var(--i-en-soft);stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round}
+.il-mrs{fill:var(--i-mr-soft);stroke:var(--i-ink);stroke-width:2.3;stroke-linejoin:round}
+.il-off{fill:var(--i-off)}
+.il-night{fill:var(--i-night)}
+.il-star{fill:var(--i-star)}
+.il-t{font-family:var(--font-hand);font-weight:600;font-size:31px;fill:var(--i-ink)}
+.il-ta{font-family:var(--font-hand);font-weight:700;font-size:31px;fill:var(--i-acc-text)}
+.il-m{font-family:var(--font-mono);font-size:14px;fill:var(--i-ink)}
+.il-num{font-family:var(--font-display);font-style:italic;fill:var(--i-ink)}
+.il-tmr{font-family:var(--font-mr);font-weight:400;font-size:24px}
+</style>
+</head>
+<body>
+<!-- Blot, the grain and the arrowheads: defined once, reused by every drawing.
+     Blot's box is 120 x 140 with his feet at y = 131.4; parts carry no colour
+     of their own, so each <use> paints them by class. Hidden with zero size,
+     not display:none, so the pattern and filter still resolve. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="bl-body" d="M56.3 15.5Q60 9.9 63.7 15.5L91.95 58C96.6 65 100.8 78 100.8 93A40.8 28.8 0 0 1 19.2 93C19.2 78 23.4 65 28.05 58Z"/>
+    <path id="bl-tipshape" d="M44.65 33L56.3 15.5Q60 9.9 63.7 15.5L75.35 33Q60 38.2 44.65 33Z"/>
+    <path id="bl-armL" d="M26 63C21 69 8.5 86 8.5 96.6C8.4 101.8 11.6 104.8 15.6 104.6C18.6 104.5 21.4 103.4 23 101.4Z"/>
+    <path id="bl-armR" d="M94 63C99 69 111.5 86 111.5 96.6C111.6 101.8 108.4 104.8 104.4 104.6C101.4 104.5 98.6 103.4 97 101.4Z"/>
+    <path id="bl-bean" d="M-4.5 -3C-6.8 6 -6.6 17 -5.4 22C-4.2 27.4 4.2 27.4 5.4 22C6.6 17 6.8 6 4.5 -3Z"/>
+    <path id="bl-legL" d="M41.6 114V124.7C39.4 125.1 38.6 126.9 39.2 128.9C39.8 130.7 41.6 131.4 43.6 131.4H51.6C53.6 131.4 54.8 130.3 54.8 128.1V114Z"/>
+    <path id="bl-legR" d="M78.4 114V124.7C80.6 125.1 81.4 126.9 80.8 128.9C80.2 130.7 78.4 131.4 76.4 131.4H68.4C66.4 131.4 65.2 130.3 65.2 128.1V114Z"/>
+    <pattern id="il-screen" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <circle class="il-eye" cx=".75" cy=".75" r=".34"/>
+    </pattern>
+    <use id="bl-plate" href="#bl-body" class="il-plate" transform="translate(.6 .5)"/>
+    <use id="bl-seam" href="#bl-body" class="il-seam"/>
+    <g id="bl-trunk">
+      <use href="#bl-body" class="il-k"/>
+      <use href="#bl-body" fill="url(#il-screen)" opacity=".06"/>
+      <use href="#bl-tipshape" class="il-tip"/>
+      <use href="#bl-tipshape" fill="url(#il-screen)" opacity=".2"/>
+      <path class="il-kl" d="M44.65 33Q60 38.2 75.35 33M28.05 58L56.3 15.5Q60 9.9 63.7 15.5L91.95 58"/>
+    </g>
+    <g id="bl-eyes" class="il-eye"><circle cx="46.7" cy="59.35" r="4.35"/><circle cx="73.3" cy="59.35" r="4.35"/></g>
+    <filter id="il-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.13 0 0 0 0 0.1 0 0 0 0 0.07 0 0 0 0.16 0"/>
+    </filter>
+    <marker id="il-arrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2,2 L9,6 L2,10" fill="none" style="stroke:var(--i-acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    </marker>
+    <marker id="il-arrow-k" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2,2 L9,6 L2,10" fill="none" style="stroke:var(--i-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
+    </marker>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <a class="home" data-island-return href="../index.html#commons/environment-watch-deck">&larr; Home</a>
+  <button class="theme" type="button" id="theme" aria-label="Theme: follow system. Activate to change.">
+    <span id="theme-ico" aria-hidden="true">&#9681;</span><span id="theme-lab">Auto</span>
+  </button>
+</div>
+
+<div class="track" id="track" tabindex="-1">
+
+  <section class="slide title" data-part="open" aria-label="Slide 1: Environment Watch">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">01</span><span>environment-watch.sankettambare.in &middot; the deck</span></div>
+        <h1>Environment <em>Watch</em></h1>
+        <p class="lead">The government decides every week which mines, roads, dams and buildings may go ahead. The papers are public. We use AI to read them and put the decisions in one place, in plain words, each with a link to its page.</p>
+        <div class="row mt">
+          <span class="chip acc">A public policy project</span>
+          <span class="chip">10,903 decisions</span>
+          <span class="chip">1,347 documents read</span>
+          <span class="chip">Open data</span>
+        </div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot, a small ink-drop with a vermilion tip, stands on a stack of government files and holds up one page. A dotted line runs from the page to a pin on a folded map. Handwritten: one page, one place on the map.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><rect class="il-o" x="70" y="370" width="196" height="22" rx="3"/><path class="il-thin" d="M84 381H204"/><rect class="il-o" x="78" y="348" width="196" height="22" rx="3"/><path class="il-thin" d="M92 359H212"/><rect class="il-o" x="65" y="326" width="196" height="22" rx="3"/><path class="il-thin" d="M79 337H199"/><rect class="il-o" x="76" y="304" width="196" height="22" rx="3"/><path class="il-thin" d="M90 315H210"/><rect class="il-o" x="71" y="282" width="196" height="22" rx="3"/><path class="il-thin" d="M85 293H205"/><path class="il-o" d="M430 392L452 300L540 270L618 292L704 262L748 392Z"/><path class="il-thin" d="M540 270L528 392M618 292L632 392M452 300L540 330L632 322L724 332"/><path class="il-dots" d="M277 175C360 120 470 130 576 246"/><g transform="translate(492 336) scale(0.8)"><path class="il-en" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><g transform="translate(676 310) scale(0.8)"><path class="il-mr" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><g transform="translate(582 306) scale(1.5)"><path class="il-a"  d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><g transform="translate(74 72) scale(1.6)"><g class="bob"><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 1)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-112)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-112)"/></g></g><g class="bob"><g transform="rotate(8 272.3203658480578 164.41447736229446)"><rect class="il-o" x="247.3203658480578" y="133.41447736229446" width="50" height="62" rx="3"/><path class="il-thin" d="M257.3203658480578 149.41447736229446H277.3203658480578M257.3203658480578 163.41447736229446H287.3203658480578"/><path class="il-al" d="M257.3203658480578 163.41447736229446H283.3203658480578" style="stroke-width:4.5"/></g></g><text class="il-t" x="590" y="110" text-anchor="middle">one page,</text><text class="il-ta" x="590" y="142" text-anchor="middle">one place on the map</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="open" aria-label="Slide 2: Public, but not together">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">02</span><span>The problem</span></div>
+        <h2>It is public. It is just <em>not together</em>.</h2>
+        <p class="lead">Every clearance leaves a paper trail: minutes, agendas, orders and notices. Each one is a separate PDF, on one of several portals, filed by committee and meeting number.</p>
+        <ul class="plain">
+          <li>One PDF covers many projects. The longest we read runs to <strong>1,335 pages</strong>.</li>
+          <li>Lists are sorted by <strong>meeting</strong>, not by place or by what is at stake.</li>
+          <li>Nothing adds them up, so no one sees the whole picture.</li>
+        </ul>
+        <div class="stats mt" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div><b>1,347</b><span>PDFs read</span></div>
+          <div><b>1.8 lakh</b><span>Pages in them, about</span></div>
+          <div><b>13</b><span>Months covered</span></div>
+        </div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot stands with both arms raised among eight loose documents floating at odd angles. Only two of them have a highlighted line. Handwritten: all public, none of it together.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><g transform="rotate(-14 97.0 118.0)"><rect class="il-o" x="60" y="70" width="74" height="96" rx="3"/><path class="il-thin" d="M70 86H114M70 100H124M70 114H124M70 128H114M70 142H124"/></g><g transform="rotate(9 207.0 88.0)"><rect class="il-o" x="170" y="40" width="74" height="96" rx="3"/><path class="il-thin" d="M180 56H224M180 70H234M180 84H234M180 98H224M180 112H234"/></g><g transform="rotate(11 95.0 284.0)"><rect class="il-o" x="58" y="236" width="74" height="96" rx="3"/><path class="il-thin" d="M68 252H112M68 266H122M68 280H122M68 294H112M68 308H122"/><path class="il-al" d="M68 280H118" style="stroke-width:4.5"/></g><g transform="rotate(-7 231.0 238.0)"><rect class="il-o" x="194" y="190" width="74" height="96" rx="3"/><path class="il-thin" d="M204 206H248M204 220H258M204 234H258M204 248H248M204 262H258"/></g><g transform="rotate(12 597.0 98.0)"><rect class="il-o" x="560" y="50" width="74" height="96" rx="3"/><path class="il-thin" d="M570 66H614M570 80H624M570 94H624M570 108H614M570 122H624"/></g><g transform="rotate(-9 713.0 158.0)"><rect class="il-o" x="676" y="110" width="74" height="96" rx="3"/><path class="il-thin" d="M686 126H730M686 140H740M686 154H740M686 168H730M686 182H740"/></g><g transform="rotate(-12 593.0 262.0)"><rect class="il-o" x="556" y="214" width="74" height="96" rx="3"/><path class="il-thin" d="M566 230H610M566 244H620M566 258H620M566 272H610M566 286H620"/></g><g transform="rotate(8 709.0 310.0)"><rect class="il-o" x="672" y="262" width="74" height="96" rx="3"/><path class="il-thin" d="M682 278H726M682 292H736M682 306H736M682 320H726M682 334H736"/><path class="il-al" d="M682 292H732" style="stroke-width:4.5"/></g><g transform="translate(304 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(0 -5)"/><use href="#bl-bean" class="il-gap" transform="translate(28 72) rotate(128)"/><use href="#bl-bean" class="il-k" transform="translate(28 72) rotate(128)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-128)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-128)"/></g></g><text class="il-t" x="400" y="80" text-anchor="middle">all public,</text><text class="il-ta" x="400" y="112" text-anchor="middle">none of it together</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="open" aria-label="Slide 3: What is happening in my city?">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">03</span><span>The question</span></div>
+        <h2>So what is happening in <em>my city</em>?</h2>
+        <p class="lead">These are ordinary questions. Until now, answering any of them meant opening PDFs one at a time.</p>
+        <ul class="plain">
+          <li>Which new projects near me asked for permission?</li>
+          <li>Which were allowed, sent back or refused?</li>
+          <li>How much forest land and how many trees are involved?</li>
+          <li>Can I still object to a draft rule, and by what date?</li>
+        </ul>
+        <div class="flag"><p>If people cannot find a decision, they cannot question it. Access on paper is not the same as access in practice.</p></div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot points at a city skyline. Three pins above the buildings hold question marks, and one vermilion pin stands on a low building. Handwritten: what did they just allow here?">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><path class="il-o" d="M300 392V300H352V392M352 392V250H410V392M410 392V320H470V392M470 392V220H536V392M536 392V290H596V392M596 392V336H662V392M662 392V270H716V392"/><path class="il-thin" d="M316 320H336M316 342H336M368 272H394M368 296H394M368 320H394M486 244H520M486 268H520M486 292H520M486 316H520M552 312H580M552 336H580M676 292H702M676 316H702"/><g class="twinkle" style="--d:0"><g transform="translate(381 244) scale(1)"><path class="il-o" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="11"/></g><text class="il-m" x="381" y="218" text-anchor="middle" font-weight="600">?</text></g><g class="twinkle" style="--d:1"><g transform="translate(503 214) scale(1)"><path class="il-o" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="11"/></g><text class="il-m" x="503" y="188" text-anchor="middle" font-weight="600">?</text></g><g class="twinkle" style="--d:2"><g transform="translate(689 264) scale(1)"><path class="il-o" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="11"/></g><text class="il-m" x="689" y="238" text-anchor="middle" font-weight="600">?</text></g><g transform="translate(629 330) scale(1.2)"><path class="il-a" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><g transform="translate(70 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 -4)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-122)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-122)"/></g></g><text class="il-t" x="300" y="90" text-anchor="start">what did they</text><text class="il-ta" x="300" y="122" text-anchor="start">just allow here?</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="open" aria-label="Slide 4: A stuck idea">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">04</span><span>The idea</span></div>
+        <h2>One idea got <em>stuck</em></h2>
+        <div class="prompt rv" style="--d:1"><p>What if we could scan everything, extract the data, and put it in a single place?</p><small>How this site began</small></div>
+        <p class="mt">Reading 1.8 lakh pages by hand is not possible for a small team. Reading them with AI is. So we wrote one Python script to collect the papers, and built one simple website from what it finds.</p>
+        <p>The first version was committed on <strong>16 November 2026</strong>. Everything else grew from there.</p>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Loose pages drop along a dotted line into a scanner. Blot, one arm on the scanner, points along an arrow to a large board of neat rows and coloured dots. Handwritten: scan, one board.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><g transform="rotate(-10 71.0 100.0)"><rect class="il-o" x="40" y="60" width="62" height="80" rx="3"/><path class="il-thin" d="M50 76H82M50 90H92M50 104H92M50 118H82"/></g><g transform="rotate(8 151.0 136.0)"><rect class="il-o" x="120" y="96" width="62" height="80" rx="3"/><path class="il-thin" d="M130 112H162M130 126H172M130 140H172M130 154H162"/></g><g transform="rotate(6 87.0 216.0)"><rect class="il-o" x="56" y="176" width="62" height="80" rx="3"/><path class="il-thin" d="M66 192H98M66 206H108M66 220H108M66 234H98"/></g><path class="il-dots" d="M116 150C170 210 190 236 226 262"/><rect class="il-o" x="190" y="280" width="130" height="112" rx="8"/><path class="il-f" d="M206 292H304V300H206Z"/><path class="il-thin" d="M206 330H304M206 346H280"/><circle class="il-a" cx="296" cy="368" r="8"/><g transform="rotate(0 255.0 262.0)"><rect class="il-o" x="226" y="226" width="58" height="72" rx="3"/><path class="il-thin" d="M236 242H264M236 256H274M236 270H274"/></g><g transform="translate(304 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(4 0)"/><use href="#bl-bean" class="il-gap" transform="translate(28 72) rotate(78)"/><use href="#bl-bean" class="il-k" transform="translate(28 72) rotate(78)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-100)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-100)"/></g></g><rect class="il-o" x="540" y="120" width="210" height="190" rx="6"/><path class="il-l" d="M580 310V392M710 310V392"/><path class="il-thin" d="M540 156H750M610 120V310M680 120V310M540 194H750M540 232H750M540 270H750"/><rect class="il-as" x="610" y="194" width="70" height="38"/><circle class="il-en" cx="575" cy="175" r="6"/><circle class="il-mr" cx="645" cy="175" r="6"/><circle class="il-en" cx="715" cy="213" r="6"/><circle class="il-mr" cx="575" cy="251" r="6"/><circle class="il-en" cx="645" cy="289" r="6"/><circle class="il-a" cx="645" cy="213" r="6"/><path class="il-al" d="M495 291H528" marker-end="url(#il-arrow)"/><text class="il-ta" x="645" y="96" text-anchor="middle">one board</text><text class="il-t" x="255" y="200" text-anchor="middle">scan</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="src" aria-label="Slide 5: Who decides">
+    <div class="inner ">
+      <div class="eyebrow"><span class="num">05</span><span>How permission works</span></div>
+      <h2>&ldquo;Recommended&rdquo; is <em>not</em> &ldquo;granted&rdquo;</h2>
+      <p class="lead">Most of what gets reported as approval is a committee&rsquo;s advice. The final yes is a separate order. The site keeps the two apart in every label and count.</p>
+      <figure class="illo rv" style="--d:1;max-width:800px;margin:14px auto 0">
+<svg viewBox="0 0 800 290" role="img" aria-label="Three steps from left to right. A page labelled project asks. A table with three seated figures, labelled committee advises, joined by a broken arrow to the next step. Blot stamps a paper with the word yes, labelled authority decides.">
+<rect class="il-bg" width="800" height="290"/>
+<line class="il-thin" x1="36" y1="262" x2="764" y2="262"/><g transform="rotate(0 80.0 214.0)"><rect class="il-o" x="44" y="166" width="72" height="96" rx="3"/><path class="il-thin" d="M54 182H96M54 196H106M54 210H106M54 224H96M54 238H106"/></g><text class="il-t" x="80" y="146" text-anchor="middle" style="font-size:25px">project asks</text><path class="il-al" d="M130 214H196" marker-end="url(#il-arrow)"/><path class="il-o" d="M214 262V208H366V262"/><path class="il-l" d="M204 208H376"/><circle class="il-o" cx="244" cy="184" r="14"/><circle class="il-o" cx="290" cy="184" r="14"/><circle class="il-o" cx="336" cy="184" r="14"/><text class="il-t" x="290" y="146" text-anchor="middle" style="font-size:25px">committee advises</text><path class="il-al" d="M390 214H450" marker-end="url(#il-arrow)" stroke-dasharray="7 7"/><g transform="translate(462 104.4) scale(1.2)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(4 3)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-60)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-60)"/></g></g><text class="il-ta" x="560" y="82" text-anchor="middle" style="font-size:25px">authority decides</text><rect class="il-o" x="622" y="216" width="126" height="46" rx="5"/><path class="il-thin" d="M636 232H700M636 246H680"/><g transform="rotate(-8 716 236)"><rect x="686" y="222" width="58" height="26" rx="4" fill="none" style="stroke:var(--i-acc);stroke-width:2.6"/><text class="il-m" x="715" y="240" text-anchor="middle" font-weight="600" style="fill:var(--i-acc-text)">YES</text></g><path class="il-f" d="M598 216H624V224H598ZM606 200H616V216H606Z"/>
+<rect class="il-grain" width="800" height="290" filter="url(#il-grain)"/>
+</svg>
+</figure>
+      <div class="four mt">
+        <div class="card rv" style="--d:2"><p class="k">Environment</p><h4>EC</h4><p class="note">Mines, factories, highways, large buildings.</p></div>
+        <div class="card rv" style="--d:3"><p class="k">Forest</p><h4>FC</h4><p class="note">Using forest land for anything else.</p></div>
+        <div class="card rv" style="--d:4"><p class="k">Wildlife</p><h4>WL</h4><p class="note">Work in or near sanctuaries and tiger reserves.</p></div>
+        <div class="card rv" style="--d:5"><p class="k">Coast</p><h4>CRZ</h4><p class="note">Building close to the shore.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide " data-part="src" aria-label="Slide 6: What PARIVESH gives us">
+    <div class="inner split wide-r">
+      <div>
+        <div class="eyebrow"><span class="num">06</span><span>The main source</span></div>
+        <h2>PARIVESH gives a <em>list</em> and a PDF</h2>
+        <p class="lead">PARIVESH is the central government&rsquo;s clearance portal. For each committee it lists the meetings, with a link to each meeting&rsquo;s minutes.</p>
+        <ul class="plain">
+          <li>The row tells you the <strong>committee, sector and date</strong>.</li>
+          <li>It does not tell you the project, the district, the forest area or the outcome.</li>
+          <li>All of that sits inside the PDF. That is the gap we fill.</li>
+        </ul>
+        <p class="note mt">We also read three other official sites: the environment ministry&rsquo;s orders, the Maharashtra Pollution Control Board, and Maharashtra&rsquo;s state clearance authority.</p>
+      </div>
+      <figure class="shot rv" style="--d:2"><img src="assets/environment-watch/parivesh.webp" alt="The public List of Minutes of Meeting on PARIVESH: a table with serial number, minutes number, sector, meeting dates and a download arrow for each row, 66 pages long." width="1150" height="750" loading="lazy"><figcaption>PARIVESH, List of Minutes of Meeting. 66 pages of rows for the central expert committees alone. December 2026.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="how" aria-label="Slide 7: Five steps from PDF to page">
+    <div class="inner ">
+      <div class="eyebrow"><span class="num">07</span><span>How it works</span></div>
+      <h2>From PDF to page in <em>five steps</em></h2>
+      <figure class="illo rv" style="--d:1;max-width:940px;margin:0 auto">
+<svg viewBox="0 0 800 330" role="img" aria-label="Five stages joined by arrows. One, collect: a filing cabinet. Two, cut: a long page with dashed cut lines. Three, read: Blot looks at a page through a magnifying glass. Four, check: a sheet with a tick. Five, publish: a web page with a map pin.">
+<rect class="il-bg" width="800" height="330"/>
+<line class="il-thin" x1="24" y1="232" x2="776" y2="232"/><rect class="il-o" x="36" y="118" width="96" height="114" rx="4"/><path class="il-l" d="M36 156H132M36 194H132M76 137H92M76 175H92M76 213H92"/><path class="il-al" d="M142 180H176" marker-end="url(#il-arrow)"/><g transform="rotate(0 236.0 177.0)"><rect class="il-o" x="196" y="122" width="80" height="110" rx="3"/><path class="il-thin" d="M206 138H256M206 152H266M206 166H266M206 180H256M206 194H266M206 208H266"/></g><path class="il-al" d="M188 158H284M188 196H284" stroke-dasharray="6 6"/><path class="il-al" d="M296 180H328" marker-end="url(#il-arrow)"/><g transform="translate(332 74.3) scale(1.2)"><g class="bob"><use href="#bl-plate"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(4 0)"/><use href="#bl-bean" class="il-gap" transform="translate(28 72) rotate(70)"/><use href="#bl-bean" class="il-k" transform="translate(28 72) rotate(70)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-108)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-108)"/></g></g><circle class="il-o" cx="492" cy="136" r="17" style="fill-opacity:.4"/><path class="il-l" d="M481 149L473 158" style="stroke-width:4.5"/><g transform="rotate(0 528.0 195.0)"><rect class="il-o" x="500" y="158" width="56" height="74" rx="3"/><path class="il-thin" d="M510 174H536M510 188H546M510 202H546"/><path class="il-al" d="M510 188H542" style="stroke-width:4.5"/></g><path class="il-al" d="M566 180H594" marker-end="url(#il-arrow)"/><rect class="il-o" x="606" y="150" width="64" height="82" rx="5"/><path class="il-al" d="M622 190L634 204L656 176" style="stroke-width:4.5"/><path class="il-al" d="M680 180H700" marker-end="url(#il-arrow)"/><rect class="il-o" x="710" y="136" width="66" height="96" rx="5"/><path class="il-thin" d="M710 154H776M720 170H766M720 184H752"/><g transform="translate(743 224) scale(0.6)"><path class="il-a" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><text class="il-t" x="84" y="268" text-anchor="middle" style="font-size:25px">collect</text><circle class="il-o" cx="84" cy="300" r="13"/><text class="il-m" x="84" y="305" text-anchor="middle">1</text><text class="il-t" x="236" y="268" text-anchor="middle" style="font-size:25px">cut</text><circle class="il-o" cx="236" cy="300" r="13"/><text class="il-m" x="236" y="305" text-anchor="middle">2</text><text class="il-t" x="440" y="268" text-anchor="middle" style="font-size:25px">read</text><circle class="il-o" cx="440" cy="300" r="13"/><text class="il-m" x="440" y="305" text-anchor="middle">3</text><text class="il-t" x="638" y="268" text-anchor="middle" style="font-size:25px">check</text><circle class="il-o" cx="638" cy="300" r="13"/><text class="il-m" x="638" y="305" text-anchor="middle">4</text><text class="il-t" x="743" y="268" text-anchor="middle" style="font-size:25px">publish</text><circle class="il-o" cx="743" cy="300" r="13"/><text class="il-m" x="743" y="305" text-anchor="middle">5</text>
+<rect class="il-grain" width="800" height="330" filter="url(#il-grain)"/>
+</svg>
+</figure>
+      <div class="five mt">
+        <div class="card rv" style="--d:2"><p class="k">1 &middot; Collect</p><p class="note">Ask each portal for its list. Download every new PDF.</p></div>
+        <div class="card rv" style="--d:3"><p class="k">2 &middot; Cut</p><p class="note">Split each PDF so one piece holds one project.</p></div>
+        <div class="card rv" style="--d:4"><p class="k">3 &middot; Read</p><p class="note">AI reads each piece and fills in a fixed form.</p></div>
+        <div class="card rv" style="--d:5"><p class="k">4 &middot; Check</p><p class="note">Code tests every record. Bad ones are turned away.</p></div>
+        <div class="card ink rv" style="--d:6"><p class="k" style="color:var(--paper)">5 &middot; Publish</p><p class="note" style="color:var(--paper)">The site and the open data files are rebuilt together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide " data-part="how" aria-label="Slide 8: Step 1: collect">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">08</span><span>Step 1 &middot; Collect</span></div>
+        <h2>Collect, <em>politely</em></h2>
+        <p class="lead">A Python script asks each portal what is new, then downloads only the documents it has not seen.</p>
+        <ul class="plain">
+          <li><strong>One request every 11 seconds</strong> per site. These servers are slow and shared.</li>
+          <li><strong>Site rules are respected.</strong> We never get around a CAPTCHA, an OTP or a login. If a source needs one, a person does it by hand.</li>
+          <li><strong>Each PDF gets a fingerprint</strong> (SHA-256), so anyone can tell if a file changes later.</li>
+        </ul>
+        <div class="stats mt" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><b>5,572</b><span>Documents listed</span></div>
+          <div><b>1,347</b><span>In scope and read</span></div>
+        </div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot waits with a page beside a large clock. A dotted line leads from the page to a government counter window where the next page is ready. Handwritten: wait 11 seconds, then ask again.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><rect class="il-o" x="520" y="130" width="200" height="262" rx="5"/><path class="il-l" d="M520 170H720"/><path class="il-f" d="M536 144H620V156H536Z"/><rect class="il-o" x="552" y="206" width="136" height="70" rx="4"/><path class="il-l" d="M540 276H700"/><g transform="rotate(0 620.0 261.0)"><rect class="il-o" x="590" y="224" width="60" height="74" rx="3"/><path class="il-thin" d="M600 240H630M600 254H640M600 268H640"/><path class="il-al" d="M600 254H636" style="stroke-width:4.5"/></g><path class="il-dots" d="M330 300C400 330 450 320 530 290"/><circle class="il-o" cx="336" cy="150" r="58"/><path class="il-l" d="M336 100V108M336 192V200M286 150H294M378 150H386"/><path class="il-al" d="M336 150V114" style="stroke-width:4.5"/><path class="il-l" d="M336 150L360 162"/><g transform="translate(96 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 -4)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-70)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-70)"/></g></g><g transform="rotate(8 295.0 299.0)"><rect class="il-o" x="270" y="268" width="50" height="62" rx="3"/><path class="il-thin" d="M280 284H300M280 298H310"/></g><text class="il-ta" x="336" y="66" text-anchor="middle">wait 11 seconds</text><text class="il-t" x="620" y="110" text-anchor="middle">then ask again</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="how" aria-label="Slide 9: Step 2: cut">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">09</span><span>Step 2 &middot; Cut</span></div>
+        <h2>Cut each PDF at <em>every project</em></h2>
+        <p class="lead">A set of minutes is one long document about many projects. The script finds each agenda heading and cuts there, so a project and its outcome stay together.</p>
+        <ul class="plain">
+          <li><strong>Page numbers travel along.</strong> That is how every record can point back to its page.</li>
+          <li><strong>Scanned pages are turned into text</strong> with OCR. 149 documents needed it.</li>
+          <li><strong>Very long items are trimmed.</strong> We keep the start, the end and the parts that discuss the outcome.</li>
+        </ul>
+        <div class="stats mt" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><b>1,347</b><span>PDFs in</span></div>
+          <div><b>14,346</b><span>Pieces out</span></div>
+        </div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot cuts a very long page with scissors along dashed vermilion lines. Three separate short pages lie on the right. Handwritten: one piece, one project.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><path class="il-o" d="M400 40H520V392H400Z"/><path class="il-thin" d="M416 60H504M416 76H492M416 92H480M416 108H504M416 124H492M416 140H480M416 172H492M416 188H480M416 204H504M416 220H492M416 236H480M416 252H504M416 284H480M416 300H504M416 316H492M416 332H480M416 348H504M416 364H492"/><path class="il-al" d="M384 156H536M384 268H536" stroke-dasharray="8 7"/><g transform="translate(338 292)"><circle class="il-o" cx="-16" cy="-12" r="10"/><circle class="il-o" cx="-16" cy="12" r="10"/><path class="il-l" d="M-8 -7L46 14M-8 7L46 -14" style="stroke-width:4"/></g><g transform="translate(120 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 1)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-92)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-92)"/></g></g><g transform="rotate(3 662.0 102.0)"><rect class="il-o" x="610" y="60" width="104" height="84" rx="3"/><path class="il-thin" d="M620 76H694M620 90H704M620 104H704M620 118H694"/></g><g transform="rotate(-3 668.0 220.0)"><rect class="il-o" x="616" y="178" width="104" height="84" rx="3"/><path class="il-thin" d="M626 194H700M626 208H710M626 222H710M626 236H700"/><path class="il-al" d="M626 222H706" style="stroke-width:4.5"/></g><g transform="rotate(2 660.0 336.0)"><rect class="il-o" x="608" y="294" width="104" height="84" rx="3"/><path class="il-thin" d="M618 310H692M618 324H702M618 338H702M618 352H692"/></g><text class="il-t" x="210" y="90" text-anchor="middle">one piece,</text><text class="il-ta" x="210" y="122" text-anchor="middle">one project</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="how" aria-label="Slide 10: Step 3: read">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">10</span><span>Step 3 &middot; Read with AI</span></div>
+        <h2>AI reads, and fills in <em>one form</em></h2>
+        <p class="lead">Claude, an AI model by Anthropic, reads each piece and writes one record per project. It follows a written brief, the same one every time.</p>
+        <ul class="plain">
+          <li><strong>Never guess.</strong> If the paper does not state a number, the field stays blank.</li>
+          <li><strong>Plain words.</strong> One or two sentences that a non-expert can follow, with no opinions.</li>
+          <li><strong>No private people.</strong> Companies and departments are named; individuals and their contacts are left out.</li>
+          <li><strong>Say how sure.</strong> Each record carries a confidence score and a note on any doubt.</li>
+        </ul>
+        <div class="flag"><p>AI does the reading that no small team could do. It does not judge whether a project is good or bad.</p></div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot, one arm on a printed page with a highlighted line, fills in a clipboard form with rows for project, state, forest, trees and water. The water row says blank. Handwritten: not in the text? leave it blank.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><g transform="rotate(0 145.0 291.0)"><rect class="il-o" x="70" y="190" width="150" height="202" rx="3"/><path class="il-thin" d="M80 206H200M80 220H210M80 234H210M80 248H200M80 262H210M80 276H210M80 290H200M80 304H210M80 318H210M80 332H200M80 346H210M80 360H210"/><path class="il-al" d="M80 290H206" style="stroke-width:4.5"/></g><path class="il-dots" d="M216 288C250 306 270 306 300 300"/><g transform="translate(300 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(4 1)"/><use href="#bl-bean" class="il-gap" transform="translate(28 72) rotate(80)"/><use href="#bl-bean" class="il-k" transform="translate(28 72) rotate(80)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-86)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-86)"/></g></g><rect class="il-o" x="500" y="120" width="230" height="272" rx="8"/><path class="il-f" d="M560 110H670V130H560Z"/><text class="il-m" x="520" y="172">project</text><path class="il-thin" d="M600 176H712"/><text class="il-m" x="520" y="212">state</text><path class="il-thin" d="M600 216H712"/><text class="il-m" x="520" y="252">forest</text><path class="il-thin" d="M600 256H712"/><text class="il-m" x="520" y="292">trees</text><path class="il-thin" d="M600 296H712"/><text class="il-m" x="520" y="332">water</text><path class="il-thin" d="M600 336H712"/><path class="il-l" d="M604 169q8 -9 16 0t16 0t16 0t16 0t16 0"/><path class="il-l" d="M604 209q8 -9 16 0t16 0t16 0t16 0t16 0"/><path class="il-l" d="M604 249q8 -9 16 0t16 0t16 0t16 0t16 0"/><path class="il-al" d="M604 289q8 -9 16 0t16 0t16 0" style="stroke-width:4"/><text class="il-t" x="656" y="330" text-anchor="middle" style="font-size:25px">blank</text><path class="il-al" d="M482 298L512 286" style="stroke-width:5"/><text class="il-t" x="350" y="82" text-anchor="middle">not in the text?</text><text class="il-ta" x="350" y="118" text-anchor="middle">leave it blank</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="how" aria-label="Slide 11: What we extract">
+    <div class="inner ">
+      <div class="eyebrow"><span class="num">11</span><span>The data points</span></div>
+      <h2>What we pull out of <em>every item</em></h2>
+      <div class="split top wide-l">
+        <div class="fields">
+          <div class="rv" style="--d:1"><b>Who and what</b><p>Project, company or department, sector, mineral, proposal number</p></div>
+          <div class="rv" style="--d:2"><b>Where</b><p>State, district, village</p></div>
+          <div class="rv" style="--d:3"><b>What was decided</b><p>Kind of clearance, committee, meeting date, outcome</p></div>
+          <div class="rv" style="--d:4"><b>What it costs nature</b><p>Total area, forest land, trees to be felled, water use, distance to a protected area</p></div>
+          <div class="rv" style="--d:5"><b>How big</b><p>Capacity and investment in crore rupees</p></div>
+          <div class="rv" style="--d:6"><b>How to respond</b><p>For drafts: last date for comments, and where to send them</p></div>
+          <div class="rv" style="--d:7"><b>Proof</b><p>Link to the PDF, page number, file fingerprint, confidence, checked or not</p></div>
+        </div>
+        <div class="stack rv" style="--d:3">
+          <h3>One real record</h3>
+<pre><span class="k">project</span>    Alaknanda Coal Mine
+<span class="k">company</span>    Rungta Sons Private Limited
+<span class="k">place</span>      Angul, Odisha
+<span class="k">clearance</span>  Environment (EC)
+<span class="k">outcome</span>    <span class="s">recommended</span>, 27 Oct 2026
+<span class="k">area</span>       <span class="n">1,102</span> ha
+<span class="k">forest</span>     <span class="n">754.04</span> ha
+<span class="k">trees</span>      <span class="n">3,46,806</span> to be felled
+<span class="k">capacity</span>   10 million tonnes a year
+<span class="k">cost</span>       Rs <span class="n">1,643</span> crore
+<span class="k">village</span>    <span class="c">blank</span>
+<span class="k">source</span>     PARIVESH PDF, page <span class="n">623</span>
+<span class="k">verified</span>   <span class="s">false</span></pre>
+          <p class="note">Coverage follows the papers: of 10,903 records, 10,521 name a district, 2,515 state trees to be felled and 2,026 state forest land.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide " data-part="how" aria-label="Slide 12: Step 4: check">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">12</span><span>Step 4 &middot; Check</span></div>
+        <h2>Check hard, and <em>say what is not checked</em></h2>
+        <p class="lead">AI makes mistakes. Code catches many of them, and the site is open about the rest.</p>
+        <ul class="plain">
+          <li><strong>The form is enforced.</strong> A record with a missing field, a wrong label or an impossible date is refused.</li>
+          <li><strong>Numbers are searched for</strong> in the source text. If one is not there, it is looked up again.</li>
+          <li><strong>Samples are compared</strong> with the source, and the largest figures are read again.</li>
+          <li><strong>Mistakes become rules.</strong> One example: &ldquo;98 trees cut or transplanted&rdquo; is no longer counted as 98 trees cut.</li>
+        </ul>
+        <div class="flag"><p>No person has checked these records against their PDFs yet. Every page says &ldquo;Machine-read, unverified&rdquo; and links to the source.</p></div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot holds a rubber stamp over a record marked unchecked in a dashed box. Behind him a tray labelled sent back holds two pages. Handwritten: say it on every record.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><rect class="il-o" x="470" y="150" width="230" height="242" rx="6"/><path class="il-thin" d="M492 184H676M492 204H650M492 224H676M492 244H620M492 340H676M492 360H640"/><g transform="rotate(-7 585 292)"><rect x="500" y="268" width="170" height="46" rx="6" fill="none" style="stroke:var(--i-acc);stroke-width:3.2" stroke-dasharray="9 7"/><text class="il-m" x="585" y="298" text-anchor="middle" font-weight="600" font-size="19" style="font-size:19px;fill:var(--i-acc-text)">UNCHECKED</text></g><path class="il-f" d="M398 250H452V264H398ZM418 218H432V250H418Z"/><circle class="il-f" cx="425" cy="212" r="11"/><g transform="translate(240 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 1)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-118)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-118)"/></g></g><g transform="rotate(-8 100.0 299.0)"><rect class="il-o" x="70" y="260" width="60" height="78" rx="3"/><path class="il-thin" d="M80 276H110M80 290H120M80 304H120"/></g><g transform="rotate(12 150.0 339.0)"><rect class="il-o" x="120" y="300" width="60" height="78" rx="3"/><path class="il-thin" d="M130 316H160M130 330H170M130 344H170"/></g><path class="il-l" d="M56 392L70 352H190L204 392Z" style="fill:var(--i-paper)"/><text class="il-t" x="130" y="380" text-anchor="middle" style="font-size:21px">sent back</text><text class="il-t" x="320" y="90" text-anchor="middle">say it on</text><text class="il-ta" x="320" y="122" text-anchor="middle">every record</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="site" aria-label="Slide 13: One place: look up your district">
+    <div class="inner split wide-r">
+      <div>
+        <div class="eyebrow"><span class="num">13</span><span>The site &middot; your district</span></div>
+        <h2>Type your district. <em>See everything.</em></h2>
+        <p class="lead">This is the question that started it. The home page has one box for it.</p>
+        <ul class="plain">
+          <li>Every district has its own page, with outcomes, the largest projects and the newest ones.</li>
+          <li>Pune alone has <strong>1,509 decisions</strong> on 803 proposals: 527 granted, 20 refused.</li>
+          <li>It also says what is covered, and what is not.</li>
+        </ul>
+        <div class="links row mt"><a href="https://environment-watch.sankettambare.in/place/maharashtra/pune/">Open Pune &#8599;</a><a href="https://environment-watch.sankettambare.in/map/">Open the map &#8599;</a></div>
+      </div>
+      <figure class="shot clip rv" style="--d:2"><video data-loop muted loop playsinline controls preload="none" poster="assets/environment-watch/clip-city.webp" aria-label="Screen recording: typing Pune on the home page, opening the Pune page and scrolling its list of decisions" width="1280" height="720"><source src="assets/environment-watch/clip-city.mp4" type="video/mp4"></video><figcaption>Live site, 23 December 2026: from the home page to Pune.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="site" aria-label="Slide 14: Search and filter every record">
+    <div class="inner split wide-r">
+      <div>
+        <div class="eyebrow"><span class="num">14</span><span>The site &middot; explore</span></div>
+        <h2>Search <em>all of it</em> at once</h2>
+        <p class="lead">Something the portals do not offer: one search across committees, states and kinds of clearance.</p>
+        <ul class="plain">
+          <li>Filter by outcome, month, state, sector, committee, forest area or trees.</li>
+          <li>The totals change as you filter.</li>
+          <li>Download just the rows you see as a spreadsheet, or copy the link to share them.</li>
+        </ul>
+        <div class="links row mt"><a href="https://environment-watch.sankettambare.in/explore/">Explore &#8599;</a><a href="https://environment-watch.sankettambare.in/comment/">Open for comment &#8599;</a></div>
+      </div>
+      <figure class="shot clip rv" style="--d:2"><video data-loop muted loop playsinline controls preload="none" poster="assets/environment-watch/clip-explore.webp" aria-label="Screen recording: searching for coal on the Explore page and filtering to recommended records" width="1280" height="720"><source src="assets/environment-watch/clip-explore.mp4" type="video/mp4"></video><figcaption>Searching &ldquo;coal&rdquo;: 531 records, 326 of them recommended.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="site" aria-label="Slide 15: Every number keeps its page">
+    <div class="inner split wide-r">
+      <div>
+        <div class="eyebrow"><span class="num">15</span><span>The site &middot; one record</span></div>
+        <h2>Every number <em>keeps its page</em></h2>
+        <p class="lead">A record page gives the decision in plain words, explains what the outcome means, and opens the government PDF at the right page.</p>
+        <ul class="plain">
+          <li>&ldquo;Recommended is not granted&rdquo; is spelled out on the page.</li>
+          <li>Fields the paper leaves out say <strong>not stated</strong>.</li>
+          <li>A project&rsquo;s earlier and later decisions are joined into one timeline.</li>
+        </ul>
+        <div class="links row mt"><a href="https://environment-watch.sankettambare.in/record/ec-eac-coal-mining-ia-or-cmin-590706-2026-2026-10-27/">Open this record &#8599;</a></div>
+      </div>
+      <figure class="shot clip rv" style="--d:2"><video data-loop muted loop playsinline controls preload="none" poster="assets/environment-watch/clip-record.webp" aria-label="Screen recording: scrolling a record page for the Alaknanda coal mine, with its figures, plain summary, source panel and every field" width="1280" height="720"><source src="assets/environment-watch/clip-record.mp4" type="video/mp4"></video><figcaption>The Alaknanda coal mine in Angul, Odisha.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="site" aria-label="Slide 16: What the pile says">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">16</span><span>What we can see now</span></div>
+        <h2>Put together, the pile <em>says something</em></h2>
+        <p class="lead">Of 10,903 decisions, 153 ended in a refusal or advice to refuse. That is about 1 in 70. Nearly a quarter were paused or sent back.</p>
+        <p>No single PDF shows this. It appears only when they are counted together.</p>
+        <div class="flag"><p><strong>Read with care.</strong> These are decisions, not projects: one project can be deferred, recommended and then granted. Seven in ten are from Maharashtra, because we read its state committees in full.</p></div>
+      </div>
+      <div class="bars" role="group" aria-label="Decisions by outcome"><div class="bar rv" style="--d:1"><span>Recommended<small>advice to allow</small></span><i style="--w:100.0%"></i><b>4,646</b></div><div class="bar rv" style="--d:2"><span>Granted<small>final yes</small></span><i style="--w:69.3%"></i><b>3,219</b></div><div class="bar rv" style="--d:3"><span>More details sought<small>paused</small></span><i style="--w:23.8%"></i><b>1,107</b></div><div class="bar rv" style="--d:4"><span>Deferred<small>put off</small></span><i style="--w:18.5%"></i><b>861</b></div><div class="bar rv" style="--d:5"><span>Returned<small>sent back</small></span><i style="--w:11.6%"></i><b>540</b></div><div class="bar rv" style="--d:6"><span>New proposal<small>no decision yet</small></span><i style="--w:4.3%"></i><b>199</b></div><div class="bar rv" style="--d:7"><span>Withdrawn<small>by the applicant</small></span><i style="--w:3.3%"></i><b>154</b></div><div class="bar rv hot" style="--d:8"><span>Refused<small>a no, or advice to refuse</small></span><i style="--w:3.3%"></i><b>153</b></div><p class="note mt-s">All records to 22 December 2026. 24 draft and final notifications are not shown.</p></div>
+    </div>
+  </section>
+
+  <section class="slide " data-part="tech" aria-label="Slide 17: The endpoints">
+    <div class="inner ">
+      <div class="eyebrow"><span class="num">17</span><span>Under the hood &middot; sources</span></div>
+      <h2>The <em>addresses</em> behind the data</h2>
+      <p class="lead">There is no official open data service for clearances. The script uses the same public lists that the portals&rsquo; own pages load.</p>
+      <div class="tw mt"><table class="t">
+        <thead><tr><th>Source</th><th>What the script reads</th><th>What it gives</th><th>How</th></tr></thead>
+        <tbody>
+        <tr><td>PARIVESH: EC, FC, CRZ</td><td><code>POST /agendamom/getAgendaMomDocumentByCommitteeV2</code><br><span class="note">committee, ref_type, workgroupId</span></td><td>JSON list of a committee&rsquo;s meetings, with PDF paths</td><td><span class="chip acc">Automatic</span></td></tr>
+        <tr><td>PARIVESH: wildlife</td><td><code>POST /ua/wlcTrackYourProposal/getWlcAgendaMomPublic</code></td><td>JSON list for the national wildlife board</td><td><span class="chip acc">Automatic</span></td></tr>
+        <tr><td>Environment ministry</td><td><code>moef.gov.in/orders/update</code>, <code>/esz-notifications</code></td><td>Web page: orders, drafts and dates</td><td><span class="chip acc">Automatic</span></td></tr>
+        <tr><td>Maharashtra pollution board</td><td><code>mpcb.gov.in/en/cac-meetings</code></td><td>Web page: consent committee minutes</td><td><span class="chip acc">Automatic</span></td></tr>
+        <tr><td>Maharashtra SEIAA</td><td><code>ecmpcb.in/login/ec_public_documents</code></td><td>Web page: state agendas and notices</td><td><span class="chip acc">Automatic</span></td></tr>
+        <tr><td>Consent register, eGazette</td><td><span class="note">CAPTCHA and OTP on one, session-bound search on the other</span></td><td>Daily consents; official gazette copies</td><td><span class="chip">By hand</span></td></tr>
+        <tr><td>PARIVESH proposal register</td><td><span class="note">Moved to new <code>/mis/</code> addresses in October 2026</span></td><td>Every proposal and its status</td><td><span class="chip">Not built yet</span></td></tr>
+        </tbody></table></div>
+      <p class="note mt-s">The two JSON lists are public but undocumented, so they can change without notice.</p>
+    </div>
+  </section>
+
+  <section class="slide " data-part="tech" aria-label="Slide 18: What the portals taught us">
+    <div class="inner ">
+      <div class="eyebrow"><span class="num">18</span><span>Under the hood &middot; caveats</span></div>
+      <h2>What the portals <em>taught us</em></h2>
+      <p class="lead">Keeping the data current is mostly about noticing when something quietly changed.</p>
+      <div class="three mt"><div class="card rv" style="--d:1"><p class="k">1</p><h4>Addresses move</h4><p class="note">The old proposal search began returning 404 around 24 October 2026. We now rely on meeting lists and PDF paths, which stayed put.</p></div><div class="card rv" style="--d:2"><p class="k">2</p><h4>Codes mislead</h4><p class="note">Two PARIVESH lists number the states differently: Maharashtra is 27 in one and 20 in another. Using the wrong one left 465 documents unread until we caught it.</p></div><div class="card rv" style="--d:3"><p class="k">3</p><h4>Papers arrive late</h4><p class="note">Minutes appear days or weeks after a meeting. We look back 60 days each time, not just at yesterday.</p></div><div class="card rv" style="--d:4"><p class="k">4</p><h4>Certificates are incomplete</h4><p class="note">One portal leaves out part of its security certificate. We supply the missing part and keep the check on.</p></div><div class="card rv" style="--d:5"><p class="k">5</p><h4>PDFs hide their structure</h4><p class="note">Scans, broken tables and split numbers. A figure can break across two lines and look like two figures.</p></div><div class="card rv" style="--d:6"><p class="k">6</p><h4>Units and words differ</h4><p class="note">Hectares, acres, square metres, lakh. Trees &ldquo;affected&rdquo; may be cut or moved. Each needed its own rule.</p></div></div>
+    </div>
+  </section>
+
+  <section class="slide " data-part="tech" aria-label="Slide 19: Keeping it up to date">
+    <div class="inner split">
+      <div>
+        <div class="eyebrow"><span class="num">19</span><span>Under the hood &middot; the build</span></div>
+        <h2>No database, <em>just files</em></h2>
+        <ul class="plain">
+          <li><strong>Data:</strong> plain text files in a Git repository, so every change has a history.</li>
+          <li><strong>Script:</strong> Python. It finds, downloads, cuts, checks and builds.</li>
+          <li><strong>Site:</strong> Astro turns the data into over 18,000 ready-made pages, hosted on Cloudflare.</li>
+          <li><strong>Updates:</strong> a written routine that Claude Code follows. One for a quiet day, one to catch up after a gap. It runs from India, because the portals may block other networks.</li>
+          <li><strong>Safety:</strong> if a test fails, nothing is published.</li>
+        </ul>
+        <div class="flag"><p>The site reads only its own open data files. Whatever you see, you can download: <strong>JSON and CSV, free to reuse with credit</strong> (CC BY 4.0).</p></div>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot places pages on a conveyor belt. They pass under an arch with a tick and arrive at a browser window with a map pin. Handwritten: test, then publish.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><rect class="il-o" x="200" y="330" width="330" height="22" rx="11"/><circle class="il-o" cx="220" cy="341" r="7"/><circle class="il-o" cx="510" cy="341" r="7"/><path class="il-l" d="M240 352L234 392M490 352L496 392"/><g transform="rotate(0 274.0 299.0)"><rect class="il-o" x="250" y="268" width="48" height="62" rx="3"/><path class="il-thin" d="M260 284H278M260 298H288"/><path class="il-al" d="M260 298H284" style="stroke-width:4.5"/></g><g transform="rotate(0 350.0 299.0)"><rect class="il-o" x="326" y="268" width="48" height="62" rx="3"/><path class="il-thin" d="M336 284H354M336 298H364"/></g><path class="il-o" d="M392 330V256Q426 228 460 256V330H446V264Q426 246 406 264V330Z"/><path class="il-al" d="M412 202L422 213L441 190" style="stroke-width:4"/><rect class="il-o" x="550" y="196" width="200" height="196" rx="6"/><path class="il-l" d="M550 226H750"/><circle class="il-f" cx="566" cy="211" r="3"/><circle class="il-f" cx="578" cy="211" r="3"/><path class="il-thin" d="M568 250H680M568 268H650M568 340H732M568 358H700"/><g transform="translate(700 322) scale(1.1)"><path class="il-a" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><path class="il-al" d="M516 300H540" marker-end="url(#il-arrow)"/><g transform="translate(30 182) scale(1.6)"><g class=""><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 0)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-104)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-104)"/></g></g><g transform="rotate(12 220.0 256.0)"><rect class="il-o" x="198" y="228" width="44" height="56" rx="3"/><path class="il-thin" d="M208 244H222M208 258H232"/></g><text class="il-t" x="300" y="90" text-anchor="start">test,</text><text class="il-ta" x="300" y="122" text-anchor="start">then publish</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+  <section class="slide " data-part="close" aria-label="Slide 20: Now look up your own place">
+    <div class="inner split wide-l">
+      <div>
+        <div class="eyebrow"><span class="num">20</span><span>What next</span></div>
+        <h2>Now look up <em>your own place</em></h2>
+        <div class="two">
+          <div><h3>Still missing</h3>
+            <ul class="plain">
+              <li>State committees outside Maharashtra and Jharkhand</li>
+              <li>A person&rsquo;s check of each record</li>
+              <li>City tree-cutting notices</li>
+              <li>The full proposal register</li>
+            </ul></div>
+          <div><h3>You can help</h3>
+            <ul class="plain">
+              <li>Check a number against its PDF</li>
+              <li>Report a mistake</li>
+              <li>Use the data in your own work</li>
+              <li>Respond to an open draft</li>
+            </ul></div>
+        </div>
+        <div class="links row mt">
+          <a href="https://environment-watch.sankettambare.in/">environment-watch.sankettambare.in &#8599;</a>
+          <a href="https://environment-watch.sankettambare.in/data/">Open data &#8599;</a>
+          <a href="https://environment-watch.sankettambare.in/method/">Method &#8599;</a>
+        </div>
+        <p class="note mt">Figures are from the site on 23 December 2026. Drawings follow the illo method: its ink-drop, Blot, does the work in each one.</p>
+      </div>
+      <figure class="illo rv" style="--d:2;">
+<svg viewBox="0 0 800 450" role="img" aria-label="Blot raises an arm toward a hill with a large vermilion pin at its top and two smaller pins on its sides. A dotted path leads up to it. Handwritten: go and look at your own district.">
+<rect class="il-bg" width="800" height="450"/>
+<line class="il-thin" x1="36" y1="392" x2="764" y2="392"/><path class="il-o" d="M420 392C450 330 520 300 590 304C670 306 730 340 760 392Z"/><path class="il-dots" d="M250 380C330 360 400 350 470 336C530 324 560 312 590 300"/><g transform="translate(590 300) scale(1.7)"><path class="il-a" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><g transform="translate(96 182) scale(1.6)"><g class="bob"><use href="#bl-plate"/><use href="#bl-armL" class="il-k"/><use href="#bl-legL" class="il-k"/><use href="#bl-legR" class="il-k"/><use href="#bl-seam"/><use href="#bl-trunk"/><use href="#bl-eyes" transform="translate(5 -3)"/><use href="#bl-bean" class="il-gap" transform="translate(92 72) rotate(-128)"/><use href="#bl-bean" class="il-k" transform="translate(92 72) rotate(-128)"/></g></g><g transform="translate(690 336) scale(0.7)"><path class="il-en" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><g transform="translate(490 346) scale(0.7)"><path class="il-mr" d="M0 0C-4 -12 -15 -19 -15 -32A15 15 0 0 1 15 -32C15 -19 4 -12 0 0Z"/><circle class="il-bg" cx="0" cy="-32" r="5.5"/></g><text class="il-t" x="420" y="100" text-anchor="middle">go and look at</text><text class="il-ta" x="420" y="132" text-anchor="middle">your own district</text>
+<rect class="il-grain" width="800" height="450" filter="url(#il-grain)"/>
+</svg>
+</figure>
+    </div>
+  </section>
+
+</div>
+
+<nav class="rail" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">&larr;</button>
+  <button type="button" id="next" aria-label="Next slide">&rarr;</button>
+  <span class="part-name" id="part-name"></span>
+  <div class="ticks" id="ticks"></div>
+  <button type="button" id="replay" aria-label="Replay this slide's drawing" title="Replay (R)">&#8635;</button>
+  <span class="counter" id="counter">01 / 20</span>
+</nav>
+
+<script>
+(function () {
+  var track = document.getElementById('track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+  var ticks = document.getElementById('ticks');
+  var counter = document.getElementById('counter');
+  var partName = document.getElementById('part-name');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var PARTS = { open: 'I · The idea', src: 'II · The papers', how: 'III · How it works', site: 'IV · The site', tech: 'V · Under the hood', close: 'What next' };
+  var current = 0;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // --- Navigation -----------------------------------------------------------
+  var lastPart = null;
+  slides.forEach(function (slide, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', slide.getAttribute('aria-label'));
+    var part = slide.getAttribute('data-part');
+    if (i && part !== lastPart) b.className = 'gap';
+    lastPart = part;
+    b.addEventListener('click', function () { go(i); });
+    ticks.appendChild(b);
+  });
+  var tickButtons = Array.prototype.slice.call(ticks.children);
+
+  // Only the slide in view is .on: leaving takes it off, so coming back replays.
+  // A film that scrolls out of view stops.
+  function activate() {
+    slides.forEach(function (s, i) {
+      var on = i === current;
+      if (on && !s.classList.contains('on')) {
+        s.classList.add('on');
+        // Silent screen recordings play while their slide is in view.
+        if (!still.matches) s.querySelectorAll('video[data-loop]').forEach(function (v) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { /* blocked: the poster and controls stay */ });
+        });
+      }
+      if (!on && s.classList.contains('on')) {
+        s.classList.remove('on');
+        s.querySelectorAll('video').forEach(function (v) { if (!v.paused) v.pause(); });
+      }
+    });
+  }
+
+  function paint() {
+    counter.textContent = pad(current + 1) + ' / ' + pad(slides.length);
+    partName.textContent = PARTS[slides[current].getAttribute('data-part')] || '';
+    tickButtons.forEach(function (b, i) { b.setAttribute('aria-current', i === current ? 'true' : 'false'); });
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    activate();
+    try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) { /* file:// in some browsers */ }
+  }
+
+  function go(i, instant) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[current].offsetLeft, behavior: instant || still.matches ? 'auto' : 'smooth' });
+    paint();
+  }
+
+  function replay() {
+    var s = slides[current];
+    s.classList.remove('on');
+    void s.offsetWidth; // restart the keyframes
+    s.classList.add('on');
+  }
+
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+  document.getElementById('replay').addEventListener('click', replay);
+
+  // Keep the counter honest when the deck is swiped or scrolled directly.
+  var settle;
+  track.addEventListener('scroll', function () {
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== current) { current = i; paint(); }
+    }, 90);
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    var t = e.target || {};
+    var tag = t.tagName || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+    // The film's own controls keep their keys (space plays, arrows seek).
+    if (t.closest && t.closest('video')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && tag !== 'BUTTON')) { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { track.scrollTo({ left: slides[current].offsetLeft, behavior: 'auto' }); }, 120);
+  });
+
+  // #7 opens slide 7 — handy for presenting from a link; in-deck links use it too.
+  function fromHash(instant) {
+    var m = /^#(\d+)$/.exec(location.hash);
+    if (m) { go(+m[1] - 1, instant); return true; }
+    return false;
+  }
+  window.addEventListener('hashchange', function () { fromHash(false); });
+  if (!fromHash(true)) paint();
+
+})();
+
+// --- Theme toggle -----------------------------------------------------------
+// Three states, not two: with no data-theme the deck follows the OS setting.
+(function () {
+  var KEY = 'deck-theme';
+  var MODES = ['auto', 'light', 'dark'];
+  var META = {
+    auto:  { ico: '◑', lab: 'Auto',  say: 'follow system' },
+    light: { ico: '☀', lab: 'Light', say: 'light' },
+    dark:  { ico: '☾', lab: 'Dark',  say: 'dark' }
+  };
+  var btn = document.getElementById('theme');
+  var ico = document.getElementById('theme-ico');
+  var lab = document.getElementById('theme-lab');
+  function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  var mode = MODES.indexOf(stored()) > -1 ? stored() : 'auto';
+  function apply(next, persist) {
+    mode = next;
+    if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', mode);
+    ico.textContent = META[mode].ico;
+    lab.textContent = META[mode].lab;
+    btn.setAttribute('aria-label', 'Theme: ' + META[mode].say + '. Activate to change.');
+    if (persist) {
+      try { if (mode === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch (e) { /* ignored */ }
+    }
+  }
+  btn.addEventListener('click', function () { apply(MODES[(MODES.indexOf(mode) + 1) % MODES.length], true); });
+  apply(mode, false);
+})();
+</script>
+<script src="../assets/chrome/chrome.js" defer data-stop="commons"></script>
+</body>
+</html>
