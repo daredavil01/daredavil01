@@ -163,6 +163,12 @@ presentations/
                                    portal endpoints and caveats (Blot, inline SVG)
   assets/environment-watch/       A PARIVESH screenshot and three silent screen
                                    recordings with posters, used by that deck
+  mitra-milan.html                Mitra Milan Talk: the 12-slide photo-led deck for a
+                                   gathering of friends — work, path, filtering AI
+                                   noise, three experiments, an offer (N for notes,
+                                   ?print for PDF)
+  assets/mitra-milan/             Photos and screenshots (webp) plus local fonts
+                                   used by that deck
   projects-page-revamp.html       Projects, Reborn: the 12-slide deck on
                                    rebuilding /projects — data model, four
                                    views, and the bugs the work surfaced

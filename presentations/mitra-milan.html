@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sanket Tambare's 12-slide talk for Mitra Milan. Work, path, filtering the noise around AI, three experiments and one offer.">
+<title>Mitra Milan Talk · Sanket Tambare</title>
+<link rel="preload" href="assets/mitra-milan/fonts/instrument-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'+(/[?&]print\b/.test(location.search)?' print':'');</script>
+<style>
+/* Mitra Milan talk. Ivory paper, ink, one rust accent; indigo for the two
+ * turning points. Fonts (Instrument Serif, Tiro Devanagari Marathi, Mukta; SIL
+ * OFL) are local so it runs without internet.
+ * Keys: arrows / space move, N notes, F full screen. ?print lays out for PDF. */
+@font-face{font-family:"Instrument Serif";src:url(assets/mitra-milan/fonts/instrument-400-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(assets/mitra-milan/fonts/instrument-400i-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Tiro Devanagari Marathi";src:url(assets/mitra-milan/fonts/tiro-400-devanagari.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Mukta";font-weight:500;src:url(assets/mitra-milan/fonts/mukta-500-latin.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#faf7f0;--ink:#26221d;--soft:#645b4f;--rust:#a8452a;--indigo:#1f2150;--pad:6.5vw;
+ --serif:"Instrument Serif","Tiro Devanagari Marathi",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 clamp(19px,min(1.9vw,3.4vh),42px)/1.45 Mukta,system-ui,sans-serif;overflow:hidden}
+h1,h2,p,ol,figure{margin:0;padding:0}ol{list-style:none}a{color:inherit;text-decoration:none}
+svg,img{display:block}:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+h1,h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,min(6.8vw,12.4vh),150px);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+em{font-style:italic;color:var(--rust)}
+.tx p{text-wrap:balance;margin-top:3.4vh;color:var(--soft)}
+.track{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden;background:var(--paper)}
+.dark{background:var(--indigo);color:#f6f0e2}.dark .tx p{color:#c3c3dc}
+/* a photo to the page edge, words beside it */
+.ph{display:grid;grid-template-columns:1fr 1fr}.ph figure{height:100%;min-height:0;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}.ph .tx{align-self:center;padding:0 4vw 0 var(--pad)}
+.left{grid-template-columns:.8fr 1.2fr}.me img{object-position:50% 20%}.left .tx{padding:0 var(--pad) 0 7vw}
+.mr{font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(52px,min(7.4vw,13vh),165px);line-height:1.25;letter-spacing:0;color:var(--rust)}
+.tx .by{font-family:var(--serif);font-size:clamp(28px,min(3vw,5.4vh),66px);line-height:1.2;color:var(--ink);margin-top:1.5vh}
+/* thread drawings */
+.ln,.rs,.ct,.ring,.ye,.wh{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rs{stroke:var(--rust);stroke-width:3.5}.ct{stroke-width:1;opacity:.28}.ring{stroke-width:4;fill:var(--paper)}
+.dt{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}.dot{fill:var(--rust)}
+.dark .ln{stroke:#e9dfc8;opacity:.8}.ye{stroke:#f0c368;stroke-width:4}.wh{stroke:#f6f0e2;stroke-width:4}
+.two{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:4vw;padding:0 0 0 var(--pad)}
+.two svg{width:100%;max-height:76vh;justify-self:center}.venn{padding-right:var(--pad)}
+.venn text{font:400 38px var(--serif);text-anchor:middle;fill:var(--ink)}
+.path{display:flex;flex-direction:column;justify-content:center}.path h2{padding:0 var(--pad)}
+.prof{width:100%;height:auto;margin-top:-5vh}
+.path ol{display:grid;grid-template-columns:repeat(6,1fr);margin-top:-1vh}
+.path li{text-align:center;color:var(--soft);font-size:.78em;line-height:1.3;padding:0 .4vw}
+.path li b{display:block;font:400 1.95em/1.15 var(--serif);color:var(--ink);white-space:nowrap}.path li:last-child b{color:var(--rust)}
+.fil{display:flex;flex-direction:column;justify-content:center;gap:5vh}.fil h2{padding:0 var(--pad)}
+.fl{position:relative;width:min(66vw,112vh)}.fl svg{width:100%;height:auto}
+.fl ol{position:absolute;left:102%;inset-block:0;font:400 clamp(28px,min(3vw,5.4vh),66px)/1 var(--serif);white-space:nowrap}
+.fl li{position:absolute;transform:translateY(-55%)}.fl li:nth-child(1){top:24.1%}.fl li:nth-child(2){top:50%}.fl li:nth-child(3){top:75.9%}
+/* the work */
+.shot img{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(38,34,29,.14),0 24px 50px -28px rgba(38,34,29,.5)}
+.shot span{display:block;margin-top:1.6vh;font-size:max(15px,.72em);color:var(--soft)}
+.site{display:grid;grid-template-columns:.62fr 1.38fr;gap:4vw;align-items:center;padding:0 var(--pad)}
+.site .shot{width:min(100%,118vh);justify-self:end}.site h2{font-size:clamp(44px,min(5.4vw,10vh),118px)}
+.yung{display:flex;flex-direction:column;justify-content:center;gap:4.5vh;padding:3vh var(--pad) 0}
+.yung .tx p{margin-top:1.4vh}.pair{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:min(100%,160vh)}
+.offer{display:flex;flex-direction:column;justify-content:center;gap:7vh}.offer h2{padding:0 var(--pad)}.offer span{display:block}.offer span:first-child{color:#f0c368}
+.offer h2{line-height:1.12}.join{width:100%;height:auto}
+.qr{display:inline-block;margin-top:5vh;font-size:1.1em}.qr svg{width:min(15vw,27vh);margin-bottom:1.6vh}
+/* controls: quiet, and gone in full screen */
+.nav{position:fixed;right:18px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:5;font-size:15px;background:rgba(250,247,240,.9);border-radius:99px;padding:3px 4px 3px 14px;font-variant-numeric:tabular-nums}
+.nav button{font:500 18px/1 Mukta,sans-serif;width:40px;height:34px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.nav button:hover{background:#ece4d3}.nav button:disabled{opacity:.3;cursor:default}
+[data-island-return]{position:fixed;left:16px;top:14px;z-index:6}
+:fullscreen .nav,:fullscreen body>:not(main):not(script){display:none!important}
+.note{display:none;position:absolute;left:var(--pad);right:230px;bottom:14px;z-index:3;background:#fff5d6;color:var(--ink);border-radius:8px;padding:10px 16px;font-size:clamp(16px,1.4vw,24px)}
+.note b{color:var(--rust);margin-right:.4em}.notes .note{display:block}
+@media (prefers-reduced-motion:no-preference){
+ .js:not(.print) .on .rs,.js:not(.print) .on .ye,.js:not(.print) .on .wh{clip-path:inset(-10px 100% -10px 0);animation:draw 1.6s .2s ease-out forwards}
+ @keyframes draw{to{clip-path:inset(-10px -10px -10px 0)}}
+}
+@media screen and (max-aspect-ratio:1/1){
+ :root{--pad:7vw}h1,h2,.site h2{font-size:clamp(42px,12.5vw,110px)}.mr{font-size:15vw}
+ .ph{grid-template:52% 1fr/1fr}.ph figure{order:-1}.ph .tx,.left .tx{padding:0 var(--pad) 50px}.tx p{margin-top:1.6vh}
+ .two,.site{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:5vh}.two .tx{padding-right:var(--pad)}.two svg{max-height:46vh}
+ .site .shot{width:100%}.pair{grid-template-columns:1fr;width:82%;gap:2vh}.yung{gap:2.6vh}.shot span{margin-top:.8vh}
+ .prof{margin-top:2vh}.path ol{grid-template-columns:1fr;margin-top:1vh;padding:0 var(--pad);gap:1vh}.path li{text-align:left}.path li b{display:inline;font-size:1.7em;margin-right:.5em}
+ .fl{width:100%}.fl ol{position:static;padding:3vh var(--pad) 0;display:grid;gap:1.6vh;line-height:1.1}.fl li{position:static;transform:none}
+ .qr{margin-top:2vh}.qr svg{width:25vw;margin-bottom:.6vh}.note{right:var(--pad);bottom:60px}
+}
+.print body{overflow:visible}.print .track{display:block;height:auto;overflow:visible}.print .slide{width:100vw;height:100vh;break-after:page}
+.print .slide:last-of-type{break-after:auto}.print .nav,.print body>:not(main):not(script){display:none!important}
+@page{size:1600px 900px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a data-island-return href="../index.html#commons/mitra-milan-deck">← Home</a>
+<main class="track" id="track" tabindex="-1">
+<section class="slide ph" aria-label="Slide 1: Mitra Milan">
+<div class="tx"><h1 class="mr" lang="mr">मित्रमिलन</h1><p class="by">Sanket Tambare</p></div><figure><img src="assets/mitra-milan/bapu-kuti.webp" width="1150" height="1092" alt="Bapu Kuti at Sevagram: a mud hut with a tiled roof behind a dark wooden fence."></figure>
+<aside class="note"><b>15 s</b> Namaskar. What I do, what I am learning, what I am trying, and one offer at the end.</aside>
+</section>
+<section class="slide ph left me" aria-label="Slide 2: I am Sanket">
+<figure><img src="../khadakwasla-ultra/photos/arms-wide.webp" width="667" height="1000" alt="Sanket running down a tree-lined road, arms spread wide, smiling."></figure><div class="tx"><h2>I’m Sanket.</h2><p>Software developer by day.<br>Chasing ideas after hours.</p></div>
+<aside class="note"><b>30 s</b> By day I am a software developer. Outside work I venture, part-time, into several ideas of my own. And I run.</aside>
+</section>
+<section class="slide path" aria-label="Slide 3: My path">
+<h2>The climb so far</h2><svg class="prof" viewBox="0 0 1200 375" role="img" aria-label="A rising line with six stops, like a trek profile."><path class="rs" d="M-20 275C0 271 47 262 100 250C153 238 233 209 300 205C367 201 433 234 500 225C567 216 633 168 700 150C767 132 833 137 900 120C967 103 1047 67 1100 50C1153 33 1200 25 1220 20"/><path class="ct" d="M-20 290C0 285 47 273 100 262C153 251 233 227 300 224C367 221 433 254 500 245C567 236 633 188 700 170C767 152 833 152 900 135C967 118 1047 84 1100 68C1153 52 1200 42 1220 37"/><path class="ct" d="M-20 305C0 301 47 289 100 278C153 267 233 242 300 239C367 236 433 269 500 259C567 248 633 197 700 178C767 160 833 162 900 146C967 129 1047 95 1100 79C1153 64 1200 57 1220 52"/><path class="ct" d="M-20 320C0 316 47 307 100 296C153 284 233 257 300 253C367 248 433 280 500 270C567 259 633 207 700 190C767 173 833 185 900 168C967 151 1047 107 1100 91C1153 74 1200 71 1220 67"/><path class="ct" d="M-20 335C0 331 47 325 100 313C153 301 233 267 300 262C367 257 433 291 500 283C567 275 633 231 700 213C767 195 833 194 900 176C967 159 1047 122 1100 106C1153 91 1200 86 1220 82"/><path class="ct" d="M-20 350C0 346 47 336 100 325C153 314 233 286 300 282C367 279 433 313 500 303C567 294 633 244 700 227C767 210 833 216 900 199C967 182 1047 142 1100 125C1153 108 1200 102 1220 97"/><path class="ct" d="M-20 365C0 362 47 357 100 344C153 332 233 296 300 291C367 285 433 321 500 312C567 304 633 258 700 240C767 223 833 224 900 208C967 192 1047 158 1100 142C1153 126 1200 117 1220 112"/><circle class="dt" cx="100" cy="250" r="7"/><circle class="dt" cx="300" cy="205" r="7"/><circle class="dt" cx="500" cy="225" r="7"/><circle class="dt" cx="700" cy="150" r="7"/><circle class="dt" cx="900" cy="120" r="7"/><circle class="dot" cx="1100" cy="50" r="9"/></svg><ol><li><b>Engineering</b></li><li><b>Nirman</b></li><li><b>Software</b></li><li><b>Takshashila</b>Technology &amp; policy</li><li><b>NAST</b>Tech geopolitics</li><li><b>My own ideas</b></li></ol>
+<aside class="note"><b>50 s</b> Engineering first, then Nirman, then work as a software engineer. Technology and policy at the Takshashila Institution, Bangalore. Then fellow at NAST, the Network for Advanced Study of Technology Geopolitics.</aside>
+</section>
+<section class="slide two" aria-label="Slide 4: Where I like to stand">
+<div class="tx"><h2>Where I like to <em>stand</em></h2></div><svg class="venn" viewBox="0 0 600 570" role="img" aria-label="Three overlapping circles: technology, society and policy. A dot marks the centre."><circle class="ln" cx="300" cy="215" r="170"/><circle class="ln" cx="205" cy="375" r="170"/><circle class="ln" cx="395" cy="375" r="170"/><circle class="dot" cx="300" cy="322" r="10"/><text x="300" y="150">Technology</text><text x="135" y="440">Society</text><text x="465" y="440">Policy</text></svg>
+<aside class="note"><b>30 s</b> My interest is the crossing of technology, society and policy. Not only how to build a thing, but what it does to people and who decides.</aside>
+</section>
+<section class="slide two dark" aria-label="Slide 5: Everyone is afraid of AI">
+<div class="tx"><h2>Everyone is afraid of AI.</h2><p>So we follow everything.</p></div><svg class="tang" viewBox="0 0 900 580" role="img" aria-label="A dense tangle of threads."><path class="ln" d="M521 56C540 112 668 350 636 394C604 439 347 370 330 322C312 274 500 97 532 107C564 117 554 351 522 384C491 416 324 343 344 303C364 264 585 121 643 147C701 173 761 443 694 459C626 474 257 278 238 239C220 199 522 192 583 223C644 254 644 400 606 424C569 448 388 401 356 365C325 329 367 220 418 208C470 195 688 263 667 293C647 323 253 423 296 389C338 355 816 140 920 90"/><path class="ln" d="M698 225C656 257 501 450 448 421C394 393 339 54 376 52C414 50 678 357 673 409C668 461 386 399 345 364C304 329 378 198 427 197C476 197 660 343 637 362C613 381 275 344 285 310C295 276 649 146 696 158C743 170 637 370 567 383C497 397 262 257 277 238C292 219 620 229 657 269C694 309 550 490 499 478C448 467 334 250 350 201C365 153 498 193 593 189C688 184 865 177 920 175"/><path class="ln" d="M426 391C415 365 330 282 361 234C393 187 568 78 614 107C660 135 685 368 638 406C591 444 353 372 334 336C315 300 492 182 524 190C556 199 563 368 528 385C494 403 317 349 319 293C320 237 502 31 539 51C577 71 577 384 544 413C511 443 315 270 341 227C366 184 678 130 697 157C717 185 508 390 461 394C413 397 369 199 414 177C459 154 647 246 732 260C816 274 889 260 920 260"/><path class="ln" d="M375 227C416 215 582 118 620 154C658 189 662 411 604 440C547 470 273 374 276 330C279 286 584 147 622 178C660 209 553 498 504 517C456 535 297 343 330 287C364 231 676 160 707 180C737 199 595 405 513 403C430 402 187 221 211 170C236 120 621 52 660 103C699 153 497 452 446 475C396 497 330 303 359 237C388 170 569 46 619 78C668 109 607 380 657 425C707 469 876 358 920 345"/><path class="ln" d="M326 147C372 163 586 206 602 245C619 284 476 390 423 381C371 372 240 206 287 190C333 174 683 231 702 286C721 341 455 525 399 520C344 514 335 313 368 253C400 194 557 146 593 165C629 183 636 326 583 362C530 398 308 415 277 381C245 347 317 151 393 158C468 164 756 389 730 421C703 452 269 387 233 348C197 309 458 191 515 186C572 181 509 277 577 317C644 358 863 411 920 430"/><path class="ln" d="M486 534C444 496 220 381 234 308C249 236 494 76 572 101C650 125 744 402 702 455C661 508 362 486 322 420C283 353 412 54 466 56C519 59 692 400 645 435C597 469 190 318 179 264C168 210 526 70 580 112C633 154 559 500 498 518C438 536 185 266 217 220C248 174 655 206 685 241C716 275 453 446 397 428C341 409 305 169 351 130C398 91 582 132 677 196C772 260 879 462 920 515"/></svg>
+<aside class="note"><b>35 s</b> Everyone fears AI, so we try to follow everything: every tool, every video, every forward. We end up in a tangle.</aside>
+</section>
+<section class="slide fil" aria-label="Slide 6: Filter">
+<h2>The silver lining: <em>filter.</em></h2><div class="fl"><svg class="" viewBox="0 0 1000 540" role="img" aria-label="The tangle passes through a ring and comes out as three clean threads."><path class="ln" d="M-20 90C6 142 107 394 136 400C166 406 120 145 155 126C190 107 345 254 347 284C349 315 181 325 165 310C149 296 228 188 251 200C273 211 327 356 301 378C274 401 103 377 93 334C84 291 217 116 246 121C276 126 232 343 269 364C306 386 428 269 470 250C512 231 512 252 520 252"/><path class="ln" d="M-20 170C13 211 149 409 179 418C208 427 124 249 157 223C189 198 374 230 374 266C374 302 199 456 157 439C116 421 97 203 125 162C152 122 313 146 323 194C333 243 208 459 187 453C165 447 170 182 193 157C217 132 282 285 328 302C374 319 438 265 470 258C502 251 512 259 520 259"/><path class="ln" d="M-20 250C-5 260 11 328 69 311C127 294 306 137 329 148C352 158 244 360 209 373C174 387 106 257 118 226C130 195 251 161 282 190C312 219 327 386 301 400C276 414 115 313 127 272C140 230 356 138 376 151C395 163 227 329 243 348C259 368 424 280 470 266C516 252 512 266 520 266"/><path class="ln" d="M-20 330C11 325 116 332 166 300C216 267 247 123 279 136C310 149 371 344 355 378C339 412 208 370 182 341C157 312 177 209 199 205C221 200 315 293 314 314C313 336 213 362 193 335C173 307 163 151 191 149C220 147 318 303 365 324C411 344 444 282 470 274C496 266 512 273 520 273"/><path class="ln" d="M-20 410C30 411 260 438 282 419C303 400 119 332 110 295C101 258 184 191 227 199C269 206 374 314 366 341C357 367 213 391 176 357C138 324 110 157 142 141C174 124 366 222 368 258C370 294 174 387 153 358C132 329 188 95 241 83C294 70 424 249 470 282C516 315 512 280 520 280"/><path class="ln" d="M-20 490C-4 453 35 328 78 270C122 212 194 120 240 142C286 163 377 369 356 401C334 432 115 375 109 329C102 283 296 111 315 123C335 135 249 387 224 400C199 413 137 225 165 203C194 181 398 236 393 268C388 300 121 393 134 396C147 400 406 308 470 290C534 272 512 288 520 287"/><path class="rs" d="M520 262C620 262 640 130 760 130H1000"/><path class="rs" d="M520 271C620 271 640 270 760 270H1000"/><path class="rs" d="M520 280C620 280 640 410 760 410H1000"/><ellipse class="ring" cx="520" cy="271" rx="26" ry="74"/></svg><ol><li>Pick a few sources</li><li>Try one thing</li><li>Share what worked</li></ol></div>
+<aside class="note"><b>50 s</b> You can filter. Choose a few sources you trust and let the rest go. Try one thing with your own hands. Tell a friend what worked. I am still looking for better ways to do this; tell me yours.</aside>
+</section>
+<section class="slide ph" aria-label="Slide 7: Find your own way">
+<div class="tx"><h2>Then find your <em>own way.</em></h2><p>A pipal planted by Bapu, 1936</p></div><figure><img src="assets/mitra-milan/pipal.webp" width="860" height="1175" alt="The pipal planted by Bapu in 1936, its trunk painted cream and red, with its green signboard."></figure>
+<aside class="note"><b>25 s</b> There is no single right way. This pipal was planted in 1936. Roots first, then height. Each of us has to work out our own way.</aside>
+</section>
+<section class="slide yung" aria-label="Slide 8: Yung Foundation">
+<div class="tx"><h2>Yung Foundation</h2><p>Website, Adivasi survey dashboard, school management portal</p></div><div class="pair"><a class="shot" href="https://yungfoundationsatpuda.org/"><img src="assets/mitra-milan/yung-home.webp" width="1280" height="800" alt="Yung Foundation home page."><span>yungfoundationsatpuda.org</span></a><a class="shot" href="https://yungfoundationsatpuda.org/survey"><img src="assets/mitra-milan/yung-survey.webp" width="1280" height="800" alt="Adivasi Survey Dashboard: 281 households in seven villages."><span>yungfoundationsatpuda.org/survey</span></a></div>
+<aside class="note"><b>50 s</b> First experiment. Yung Foundation works in the Satpuda hills. I worked on their website, a survey dashboard covering 281 Adivasi households in seven villages, and a school management portal.</aside>
+</section>
+<section class="slide site" aria-label="Slide 9: Pumped storage projects">
+<div class="tx"><h2>Pumped storage</h2><p>Are they really useful?</p></div><a class="shot" href="https://are-psp-useful.pages.dev/"><img src="assets/mitra-milan/pumped-storage.webp" width="1280" height="800" alt="Home page of the pumped storage site, with counts of trees, forest land and megawatts."><span>are-psp-useful.pages.dev</span></a>
+<aside class="note"><b>40 s</b> Second experiment. Hills in the Sahyadri are being planned as giant water batteries. This site asks one question, and every number links back to its document.</aside>
+</section>
+<section class="slide site" aria-label="Slide 10: Environment Watch">
+<div class="tx"><h2>Environment Watch</h2><p>Long government PDFs, in plain words</p></div><a class="shot" href="https://environment-watch.sankettambare.in/"><img src="assets/mitra-milan/environment-watch.webp" width="1280" height="800" alt="Environment Watch home page with a map of India."><span>environment-watch.sankettambare.in</span></a>
+<aside class="note"><b>40 s</b> Third experiment. Environmental decisions are public, but buried in long PDFs. AI reads them, and the site puts each one in plain words with a link to its page. You can look up your own district.</aside>
+</section>
+<section class="slide dark offer" aria-label="Slide 11: You bring the idea, I bring the technical hand">
+<h2><span>You bring the idea.</span><span>I’ll bring the technical hand.</span></h2><svg class="join" viewBox="0 0 1400 270" role="img" aria-label="Two threads meet and run on together."><path class="ye" d="M-20 60C300 60 420 130 700 130H1420"/><path class="wh" d="M-20 210C300 210 420 140 700 140H1420"/></svg>
+<aside class="note"><b>40 s</b> My offer. If you have an interesting idea and need a technical hand or support, I am there. That is it.</aside>
+</section>
+<section class="slide ph" aria-label="Slide 12: Let’s talk">
+<div class="tx"><h2>Let’s talk.</h2><a class="qr" href="https://sankettambare.in"><svg viewBox="0 0 25 25" role="img" aria-label="QR code for sankettambare.in"><path d="M0 0.5h7m1 0h1m4 0h2m3 0h7m-25 1h1m5 0h1m1 0h2m4 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m8 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h5m-14 1h1m2 0h8m3 0h4m2 0h1m1 0h3m-25 1h1m6 0h1m1 0h2m1 0h1m2 0h1m3 0h5m-22 1h1m1 0h4m1 0h1m3 0h3m1 0h3m1 0h1m2 0h1m-24 1h2m2 0h1m1 0h1m1 0h1m1 0h1m6 0h1m2 0h4m-25 1h1m2 0h4m2 0h4m2 0h1m2 0h1m5 0h1m-25 1h1m1 0h1m4 0h4m2 0h4m3 0h1m2 0h1m-24 1h2m4 0h1m4 0h7m2 0h5m-25 1h1m2 0h2m4 0h1m1 0h1m7 0h1m1 0h2m1 0h1m-25 1h1m1 0h1m2 0h2m5 0h9m1 0h2m-16 1h6m1 0h2m3 0h1m1 0h2m-24 1h7m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h5m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h7m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m2 0h5m-25 1h1m5 0h1m2 0h1m4 0h1m2 0h1m1 0h2m1 0h3m-25 1h7m1 0h3m1 0h1m3 0h1m4 0h1m2 0h1" stroke="#26221d" fill="none"/></svg>sankettambare.in</a></div><figure><img src="assets/mitra-milan/mitra-milan-banner.webp" width="1000" height="1054" alt="A painting of Gandhiji at a gathering, above a cloth banner reading Mitra Milan in Marathi."></figure>
+<aside class="note"><b>10 s</b> Samvad, chintan, sahanirmiti: dialogue, reflection, making together. Dhanyavad.</aside>
+</section>
+</main>
+<nav class="nav" aria-label="Slide navigation">
+<span id="counter" aria-live="polite">1 / 12</span>
+<button type="button" id="prev" aria-label="Previous slide">←</button>
+<button type="button" id="next" aria-label="Next slide">→</button>
+</nav>
+<script>
+(function(){
+  var track=document.getElementById('track'),slides=[].slice.call(track.querySelectorAll('.slide')),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),
+      still=matchMedia('(prefers-reduced-motion: reduce)'),cur=0,settle,rz;
+  function paint(){
+    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+    counter.textContent=(cur+1)+' / '+slides.length;prev.disabled=!cur;next.disabled=cur===slides.length-1;
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){/* file:// */}
+  }
+  function go(i,now){cur=Math.max(0,Math.min(slides.length-1,i));track.scrollTo({left:slides[cur].offsetLeft,behavior:now||still.matches?'auto':'smooth'});paint()}
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  track.addEventListener('scroll',function(){clearTimeout(settle);settle=setTimeout(function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;paint()}},90)},{passive:true});
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,btn=e.target.closest&&e.target.closest('button,a');
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!btn)){e.preventDefault();go(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(k==='Home'){e.preventDefault();go(0)}
+    else if(k==='End'){e.preventDefault();go(slides.length-1)}
+    else if(k==='n'||k==='N')document.body.classList.toggle('notes');
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+  window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){go(cur,true)},120)});
+  function hash(now){var m=/^#(\d+)$/.exec(location.hash);if(m)go(m[1]-1,now);return m}
+  window.addEventListener('hashchange',function(){hash(false)});
+  if(!hash(true))paint();
+})();
+</script>
+<script src="../assets/chrome/chrome.js" defer data-stop="commons"></script>
+</body>
+</html>
