@@ -163,8 +163,9 @@ presentations/
                                    portal endpoints and caveats (Blot, inline SVG)
   assets/environment-watch/       A PARIVESH screenshot and three silent screen
                                    recordings with posters, used by that deck
-  mitra-milan.html                Mitra Milan Talk: the 18-slide photo-led deck for a
-                                   gathering of friends — work, path, filtering AI
+  mitra-milan.html                Mitra Milan Talk: the 20-slide photo-led deck for a
+                                   gathering of friends — work, path, a year of
+                                   tracked days and the tools, filtering AI
                                    noise, AI–human symphony, projects, an offer (N for notes,
                                    ?print for PDF)
   assets/mitra-milan/             Photos and screenshots (webp) plus local fonts
